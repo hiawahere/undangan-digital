@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" width="360" height="150" fill="none">
+  <!-- Classical Javanese Pendopo Joglo Pavilion -->
+  <g stroke="#d4af5f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top peak mast (mustaka) -->
+    <line x1="180" y1="8" x2="180" y2="22"/>
+    <circle cx="180" cy="8" r="3" fill="#d4af5f"/>
+    <!-- Upper Joglo roof (tajug) -->
+    <path d="M180 20 L132 54 H228 Z" fill="rgba(212,175,95,0.14)"/>
+    <!-- Lower sweeping Joglo eaves -->
+    <path d="M132 54 L64 78 H296 L228 54" fill="rgba(212,175,95,0.1)"/>
+    <path d="M64 78 Q50 84 42 86 H318 Q310 84 296 78"/>
+    <!-- Decorative ridge finials -->
+    <path d="M132 54 L126 48 M228 54 L234 48"/>
+    <!-- Main timber pillars (saka guru & outer columns) -->
+    <line x1="88" y1="86" x2="88" y2="128" stroke-width="2.2"/>
+    <line x1="132" y1="86" x2="132" y2="128" stroke-width="2.6"/>
+    <line x1="228" y1="86" x2="228" y2="128" stroke-width="2.6"/>
+    <line x1="272" y1="86" x2="272" y2="128" stroke-width="2.2"/>
+    <!-- Carved archway center (gebyok) -->
+    <path d="M150 128 V100 Q180 86 210 100 V128" stroke-width="1.4" opacity="0.85"/>
+    <line x1="180" y1="93" x2="180" y2="128" stroke-width="1" opacity="0.6"/>
+    <!-- Pendopo platform steps -->
+    <rect x="64" y="128" width="232" height="6" rx="1" fill="rgba(212,175,95,0.2)"/>
+    <rect x="52" y="134" width="256" height="6" rx="1" fill="rgba(212,175,95,0.12)"/>
+    <!-- Side lantern glow -->
+    <circle cx="110" cy="98" r="3" fill="#f3dc9a"/>
+    <circle cx="250" cy="98" r="3" fill="#f3dc9a"/>
+    <line x1="110" y1="86" x2="110" y2="95" stroke-width="1"/>
+    <line x1="250" y1="86" x2="250" y2="95" stroke-width="1"/>
+  </g>
+</svg>

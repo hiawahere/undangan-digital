@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" fill="none">
+  <!-- Delicate Javanese Melati (Jasmine) & Maroon Peony corner sprig -->
+  <g>
+    <!-- Gold arching stems -->
+    <path d="M12 168 C42 126, 78 88, 138 38" stroke="#a67f36" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M40 144 C72 132, 110 124, 152 108" stroke="#a67f36" stroke-width="1.3" stroke-linecap="round"/>
+    <!-- Gold leaves -->
+    <g fill="#b9964e" opacity="0.72">
+      <ellipse cx="64" cy="96" rx="14" ry="5.5" transform="rotate(-48 64 96)"/>
+      <ellipse cx="96" cy="68" rx="13" ry="5" transform="rotate(-35 96 68)"/>
+      <ellipse cx="88" cy="128" rx="13" ry="5" transform="rotate(-18 88 128)"/>
+      <ellipse cx="126" cy="116" rx="11" ry="4.5" transform="rotate(-24 126 116)"/>
+    </g>
+    <!-- Deep Maroon Peony rosette -->
+    <g transform="translate(46, 130)">
+      <circle cx="0" cy="0" r="22" fill="#630c0d"/>
+      <circle cx="-6" cy="-5" r="14" fill="#7b1416"/>
+      <circle cx="6" cy="4" r="12" fill="#4f0809"/>
+      <circle cx="0" cy="0" r="7" fill="#9c2427"/>
+      <circle cx="0" cy="0" r="3" fill="#d4af5f"/>
+    </g>
+    <!-- White Jasmine (Melati) buds -->
+    <g fill="#fffdf6" stroke="#c8b896" stroke-width="1">
+      <circle cx="116" cy="54" r="8"/>
+      <circle cx="128" cy="44" r="6.5"/>
+      <circle cx="138" cy="108" r="7.5"/>
+      <circle cx="148" cy="96" r="5.5"/>
+      <circle cx="78" cy="112" r="6.5"/>
+    </g>
+    <!-- Gold pollen centers -->
+    <g fill="#d4af5f">
+      <circle cx="116" cy="54" r="2"/>
+      <circle cx="128" cy="44" r="1.6"/>
+      <circle cx="138" cy="108" r="1.8"/>
+      <circle cx="78" cy="112" r="1.6"/>
+    </g>
+  </g>
+</svg>

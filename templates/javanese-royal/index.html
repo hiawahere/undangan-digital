@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="supported-color-schemes" content="light" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sekar &amp; Arya — Javanese Royal</title>
+  <meta name="description" content="Undangan pernikahan digital adat Jawa klasik bernuansa merah marun keraton, emas antik, dan batik sogan." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body class="locked">
+
+  <!-- Top Gold Progress Hairline -->
+  <div class="royal-progress" id="royalProgress" aria-hidden="true"></div>
+
+  <!-- Floating Back & Audio Controls -->
+  <a href="../../index.html" class="float-pill back-pill" aria-label="Kembali ke katalog">← Katalog</a>
+  <button type="button" class="float-pill music-btn is-paused" id="musicBtn" aria-label="Putar atau jeda musik">
+    <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
+    </svg>
+    <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
+      <line x1="2" y1="2" x2="22" y2="22" />
+    </svg>
+  </button>
+
+  <!-- =========================================================
+       OPENING ROYAL MAROON & GUNUNGAN GATE
+       ========================================================= -->
+  <div class="royal-gate" id="royalGate" role="dialog" aria-label="Pembuka Undangan Javanese Royal">
+    <div class="gate-leaf leaf-l" aria-hidden="true"></div>
+    <div class="gate-leaf leaf-r" aria-hidden="true"></div>
+
+    <div class="gate-center">
+      <!-- Minimalist Gold Gunungan Wayang Emblem -->
+      <svg class="gunungan-svg" viewBox="0 0 90 116" fill="none" aria-hidden="true">
+        <path d="M45 6 C54 26, 78 52, 82 82 C70 90, 56 96, 45 104 C34 96, 20 90, 8 82 C12 52, 36 26, 45 6 Z"
+              stroke="#d7b46a" stroke-width="1.6" fill="rgba(215,180,106,0.12)" />
+        <path d="M45 18 C52 34, 68 54, 71 78 C62 84, 53 89, 45 94 C37 89, 28 84, 19 78 C22 54, 38 34, 45 18 Z"
+              stroke="#d7b46a" stroke-width="1" opacity="0.7" />
+        <line x1="45" y1="24" x2="45" y2="112" stroke="#d7b46a" stroke-width="1.4" />
+        <path d="M30 68 Q45 52 60 68" stroke="#d7b46a" stroke-width="1" opacity="0.8" />
+        <circle cx="45" cy="48" r="5" stroke="#d7b46a" stroke-width="1.1" />
+      </svg>
+
+      <p class="gate-kicker">PAWIWAHAN AGENG</p>
+      <h2 class="gate-names" data-bind="coupleNames">Sekar &amp; Arya</h2>
+      <p class="gate-date" data-bind="shortDate">12 . 12 . 2026</p>
+
+      <div class="gate-guest-box">
+        <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
+        <strong id="openingGuest">Tamu Undangan</strong>
+      </div>
+
+      <button type="button" class="gold-btn" id="openGateBtn">Buka Undangan</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN JAVANESE ROYAL INVITATION
+       ========================================================= -->
+  <div class="page-backdrop">
+    <main class="royal-sheet">
+
+      <!-- Ambient floating gold jasmine dust -->
+      <div class="gold-motes" aria-hidden="true">
+        <span class="gm g1"></span><span class="gm g2"></span>
+        <span class="gm g3"></span><span class="gm g4"></span>
+      </div>
+
+      <!-- 1. HERO: USER'S ROYAL MAROON BATIK FRAME & COUPLE -->
+      <section class="sec-hero">
+        <img src="assets/javanese-hero.jpg" alt="Bingkai keraton merah marun dengan pengantin adat Jawa" class="hero-art" fetchpriority="high" decoding="async" />
+
+        <div class="hero-frame-copy">
+          <p class="hero-kicker craft-el" style="--d:260ms;">THE WEDDING OF</p>
+          <h1 class="hero-script">
+            <span class="craft-el" style="--d:420ms;" data-bind="bride">Sekar</span>
+            <em class="craft-el" style="--d:560ms;">&amp;</em>
+            <span class="craft-el" style="--d:700ms;" data-bind="groom">Arya</span>
+          </h1>
+          <p class="hero-date craft-el" style="--d:840ms;" data-bind="fullDateLabel">Sabtu, 12 Desember 2026</p>
+          <p class="hero-guest craft-el" style="--d:980ms;" id="heroGuestPill">Yth. <strong>Tamu Undangan</strong></p>
+        </div>
+      </section>
+
+      <!-- 2. SALAM PEMBUKA & QS. AR-RUM: 21 -->
+      <section class="sec-cream has-batik reveal">
+        <img src="assets/peony-corner.jpg?v=3" alt="" class="corner-melati cm-tr" loading="lazy" decoding="async" aria-hidden="true" />
+        <img src="assets/peony-corner.jpg?v=3" alt="" class="corner-melati cm-bl" loading="lazy" decoding="async" aria-hidden="true" />
+        <p class="ornament-kicker">ASSALAMU'ALAIKUM WR. WB.</p>
+        <p class="quote-serif">
+          “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya…”
+        </p>
+        <p class="quote-ref">— QS. Ar-Rum: 21 —</p>
+
+        <div class="gold-divider" aria-hidden="true"><span></span><i>❖</i><span></span></div>
+
+        <p class="body-serif">
+          Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan akad nikah dan resepsi pernikahan putra-putri kami:
+        </p>
+
+        <div class="couple-block">
+          <div class="person-card">
+            <span class="person-role">CALON MEMPELAI PUTRI</span>
+            <h2 class="script-md" data-bind="brideFull">Sekar Ayuningtyas</h2>
+            <p class="parents-text" data-bind="brideParents">Putri pertama dari Bapak R. Hendra Kusuma &amp; Ibu Dewi Ratnasari</p>
+          </div>
+
+          <span class="couple-amp">&amp;</span>
+
+          <div class="person-card">
+            <span class="person-role">CALON MEMPELAI PUTRA</span>
+            <h2 class="script-md" data-bind="groomFull">Arya Danendra Putra</h2>
+            <p class="parents-text" data-bind="groomParents">Putra kedua dari Bapak Bambang Suryono &amp; Ibu Sri Wahyuni</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. MAROON COUNTDOWN & JADWAL ACARA -->
+      <section class="sec-maroon has-batik-light reveal" id="acara">
+        <div class="pendopo-photo-frame">
+          <img src="assets/pendopo-joglo.jpg?v=3" alt="Pendopo Joglo Keraton Jawa di waktu senja" class="pendopo-photo" loading="lazy" decoding="async" />
+        </div>
+        <p class="ornament-kicker light">HITUNG MUNDUR</p>
+        <h2 class="script-title light">Menuju Hari Bahagia</h2>
+
+        <div class="cd-grid" aria-label="Hitung mundur">
+          <div><strong id="cdDays">00</strong><span>HARI</span></div>
+          <i>:</i>
+          <div><strong id="cdHours">00</strong><span>JAM</span></div>
+          <i>:</i>
+          <div><strong id="cdMins">00</strong><span>MENIT</span></div>
+          <i>:</i>
+          <div><strong id="cdSecs">00</strong><span>DETIK</span></div>
+        </div>
+
+        <div class="gold-divider light" aria-hidden="true"><span></span><i>❖</i><span></span></div>
+
+        <div class="event-cards">
+          <div class="event-box">
+            <p class="ev-kicker">AKAD NIKAH</p>
+            <h3>Sabtu, 12 Desember 2026</h3>
+            <p class="ev-time" data-bind="ceremonyTime">08.00 – 10.00 WIB</p>
+            <p class="ev-loc">Pendopo Agung Keraton</p>
+          </div>
+
+          <div class="event-box">
+            <p class="ev-kicker">RESEPSI / PAWIWAHAN</p>
+            <h3>Sabtu, 12 Desember 2026</h3>
+            <p class="ev-time" data-bind="receptionTime">11.00 – 14.00 WIB</p>
+            <p class="ev-loc">Balai Sasana Budaya</p>
+          </div>
+        </div>
+
+        <p class="venue-addr" data-bind="venueAddress">Jl. Malioboro Selatan No. 18, Yogyakarta</p>
+        <a href="https://maps.google.com/?q=Yogyakarta" target="_blank" rel="noopener noreferrer" class="gold-btn" id="mapsLink">
+          Petunjuk Lokasi ↗
+        </a>
+      </section>
+
+      <!-- 4. SUSUNAN ACARA (TIMELINE) -->
+      <section class="sec-cream has-batik reveal">
+        <img src="assets/peony-corner.jpg?v=3" alt="" class="corner-melati cm-br" loading="lazy" decoding="async" aria-hidden="true" />
+        <p class="ornament-kicker">RANGKAIAN ADAT</p>
+        <h2 class="script-title">Susunan Acara</h2>
+
+        <div class="royal-timeline">
+          <span class="rt-stem" aria-hidden="true"></span>
+          <div class="rt-row">
+            <i class="rt-dot"></i>
+            <div><strong>08.00 · Ijab Qobul / Akad Nikah</strong><small>Prosesi sakral bersama keluarga inti</small></div>
+          </div>
+          <div class="rt-row">
+            <i class="rt-dot"></i>
+            <div><strong>09.30 · Sungkeman &amp; Doa Restu</strong><small>Memohon restu kedua orang tua</small></div>
+          </div>
+          <div class="rt-row">
+            <i class="rt-dot"></i>
+            <div><strong>11.00 · Kirab Pengantin</strong><small>Penyambutan mempelai di pendopo utama</small></div>
+          </div>
+          <div class="rt-row">
+            <i class="rt-dot"></i>
+            <div><strong>12.00 · Ramah Tamah &amp; Jamuan</strong><small>Santap siang hangat &amp; sesi foto</small></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. TANDA KASIH (AMPLOP DIGITAL) -->
+      <section class="sec-maroon has-batik-light gift-sec reveal">
+        <p class="ornament-kicker light">TANDA KASIH</p>
+        <h2 class="script-title light">Amplop Digital</h2>
+        <p class="body-serif light">
+          Doa restu Bapak/Ibu/Saudara/i merupakan karunia yang sangat berarti bagi kami. Apabila berkenan memberikan tanda kasih, dapat melalui rekening berikut:
+        </p>
+
+        <div class="bank-box">
+          <span class="bank-name">BANK BCA</span>
+          <strong id="acctNum">5420 8899 1234</strong>
+          <small>a.n. Sekar Ayuningtyas</small>
+          <button type="button" class="gold-btn sm" id="copyAcctBtn">Salin Nomor Rekening</button>
+        </div>
+      </section>
+
+      <!-- 6. RSVP & DOA RESTU -->
+      <section class="sec-cream has-batik reveal" id="rsvp">
+        <img src="assets/peony-corner.jpg?v=3" alt="" class="corner-melati cm-bl" loading="lazy" decoding="async" aria-hidden="true" />
+        <p class="ornament-kicker">KONFIRMASI KEHADIRAN</p>
+        <h2 class="script-title">RSVP &amp; Doa Restu</h2>
+        <p class="body-serif">Mohon kesediaan Anda untuk mengonfirmasi kehadiran dan memberikan doa terbaik bagi kedua mempelai.</p>
+
+        <form id="rsvpForm" class="royal-form">
+          <label class="field">
+            <span>Nama Lengkap</span>
+            <input type="text" id="rsvpName" required maxlength="60" placeholder="Contoh: Budi Santoso" />
+          </label>
+          <div class="field-2">
+            <label class="field">
+              <span>Kehadiran</span>
+              <select id="rsvpStatus">
+                <option value="Hadir">Ya, Hadir</option>
+                <option value="Berhalangan">Belum Bisa Hadir</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Jumlah Tamu</span>
+              <select id="rsvpCount">
+                <option value="1">1 Orang</option>
+                <option value="2" selected>2 Orang</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Doa &amp; Ucapan</span>
+            <textarea id="rsvpWish" rows="3" required maxlength="260" placeholder="Tuliskan doa restu Anda..."></textarea>
+          </label>
+          <button type="submit" class="maroon-btn full">Kirim Konfirmasi</button>
+        </form>
+
+        <div class="wishes-wrap">
+          <p class="wishes-head">Doa &amp; Ucapan (<span id="wishCount">0</span>)</p>
+          <div class="wishes-list" id="wishesList"></div>
+        </div>
+
+        <footer class="royal-footer">
+          <p class="footer-java">Matur Nuwun</p>
+          <p class="footer-sub">WASSALAMU'ALAIKUM WR. WB.</p>
+          <p class="footer-names" data-bind="coupleNames">Sekar &amp; Arya</p>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=1" defer></script>
+</body>
+</html>

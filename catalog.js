@@ -153,6 +153,27 @@ const TEMPLATES = [
     features: ["Amplop Renda Segel Ungu", "Ilustrasi Regency HD", "Musik & Countdown", "Formulir RSVP Langsung"],
   },
   {
+    id: "javanese-royal",
+    name: "Javanese Royal",
+    category: "Royal Traditional",
+    status: "live",
+    url: "templates/javanese-royal/index.html",
+    description:
+      "Undangan adat Jawa keraton bernuansa merah marun pekat, batik sogan, wayang kulit, gerbang Gunungan 3D, iringan nada pentatonis Slendro, amplop digital, dan RSVP.",
+    swatches: ["#630c0d", "#d4af5f", "#f8f1e4", "#6e5246"],
+    previewBg: "linear-gradient(155deg, #7b1416 0%, #420708 100%)",
+    sheetStyle: {
+      bg: "#630c0d",
+      color: "#fbf3e2",
+      border: "1px solid rgba(212,175,95,0.55)",
+    },
+    useArchPhoto: false,
+    archPhoto: "templates/javanese-royal/assets/javanese-hero.jpg",
+    sampleNames: "Sekar & Arya",
+    sampleDate: "12 . 12 . 2026",
+    features: ["Gerbang Gunungan 3D", "Ilustrasi Pengantin Jawa", "Musik Slendro Bawaan", "Amplop Digital & RSVP"],
+  },
+  {
     id: "midnight-gold",
     name: "Midnight Gold",
     category: "Royal Gold",
