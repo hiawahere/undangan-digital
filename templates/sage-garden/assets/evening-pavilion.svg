@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260">
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dfe4db"/>
+      <stop offset="65%" stop-color="#f2ede2"/>
+      <stop offset="100%" stop-color="#c9cfbe"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#353d34"/>
+      <stop offset="100%" stop-color="#1b211c"/>
+    </linearGradient>
+    <radialGradient id="warmGlow" cx="50%" cy="60%" r="45%">
+      <stop offset="0%" stop-color="#ffdfa0" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#e3a959" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#e3a959" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="198" fill="url(#dusk)"/>
+  <ellipse cx="300" cy="160" rx="190" ry="70" fill="url(#warmGlow)"/>
+
+  <!-- Dark cypress trees flanking pavilion -->
+  <g fill="#2b3329">
+    <ellipse cx="52" cy="128" rx="34" ry="76"/>
+    <ellipse cx="102" cy="138" rx="22" ry="66"/>
+    <ellipse cx="146" cy="146" rx="18" ry="56"/>
+    <ellipse cx="548" cy="126" rx="36" ry="78"/>
+    <ellipse cx="498" cy="138" rx="22" ry="66"/>
+    <ellipse cx="454" cy="146" rx="18" ry="56"/>
+  </g>
+
+  <!-- Glasshouse estate pavilion -->
+  <g>
+    <!-- Roof -->
+    <polygon points="155,134 300,98 445,134" fill="#3a4037" stroke="#222620" stroke-width="1.5"/>
+    <polygon points="225,134 300,104 375,134" fill="#4c5347"/>
+    <!-- Main lit glass facade -->
+    <rect x="172" y="134" width="256" height="58" fill="#2e332b"/>
+    <g fill="#f5d18c" opacity="0.88">
+      <rect x="184" y="142" width="26" height="44" rx="2"/>
+      <rect x="218" y="142" width="26" height="44" rx="2"/>
+      <rect x="252" y="142" width="26" height="44" rx="2"/>
+      <rect x="287" y="142" width="26" height="44" rx="2"/>
+      <rect x="322" y="142" width="26" height="44" rx="2"/>
+      <rect x="356" y="142" width="26" height="44" rx="2"/>
+      <rect x="390" y="142" width="26" height="44" rx="2"/>
+    </g>
+    <!-- Window mullions -->
+    <g stroke="#3a4037" stroke-width="1.5">
+      <line x1="172" y1="162" x2="428" y2="162"/>
+      <line x1="197" y1="142" x2="197" y2="186"/>
+      <line x1="231" y1="142" x2="231" y2="186"/>
+      <line x1="265" y1="142" x2="265" y2="186"/>
+      <line x1="300" y1="142" x2="300" y2="186"/>
+      <line x1="335" y1="142" x2="335" y2="186"/>
+      <line x1="369" y1="142" x2="369" y2="186"/>
+      <line x1="403" y1="142" x2="403" y2="186"/>
+    </g>
+  </g>
+
+  <!-- Bank & reflection lake -->
+  <rect x="0" y="192" width="600" height="8" fill="#1e241d"/>
+  <rect x="0" y="198" width="600" height="62" fill="url(#water)"/>
+  <!-- Shimmering golden reflections -->
+  <g fill="#f5d18c" opacity="0.34">
+    <rect x="184" y="205" width="24" height="4" rx="2"/>
+    <rect x="218" y="206" width="24" height="3" rx="1.5"/>
+    <rect x="252" y="205" width="24" height="4" rx="2"/>
+    <rect x="287" y="207" width="26" height="4" rx="2"/>
+    <rect x="322" y="205" width="24" height="4" rx="2"/>
+    <rect x="356" y="206" width="24" height="3" rx="1.5"/>
+    <rect x="390" y="205" width="24" height="4" rx="2"/>
+
+    <rect x="200" y="218" width="38" height="2.5" rx="1" opacity="0.6"/>
+    <rect x="275" y="220" width="52" height="3" rx="1.5" opacity="0.7"/>
+    <rect x="348" y="218" width="44" height="2.5" rx="1" opacity="0.6"/>
+    <rect x="240" y="232" width="120" height="2" rx="1" opacity="0.4"/>
+  </g>
+</svg>

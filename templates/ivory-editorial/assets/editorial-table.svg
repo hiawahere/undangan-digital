@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="linen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f1e9"/>
+      <stop offset="100%" stop-color="#e8e1d5"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="12" dy="16" stdDeviation="14" flood-color="#2c2c2c" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#linen)"/>
+  <!-- Charger plate -->
+  <circle cx="240" cy="310" r="145" fill="#faf8f4" stroke="#d8d1c5" stroke-width="2" filter="url(#softShadow)"/>
+  <circle cx="240" cy="310" r="108" fill="none" stroke="#d8d1c5" stroke-width="1"/>
+  <!-- Menu card -->
+  <g filter="url(#softShadow)">
+    <rect x="405" y="130" width="235" height="340" fill="#fffdf9" stroke="#d8d1c5" stroke-width="1.5"/>
+    <rect x="421" y="146" width="203" height="308" fill="none" stroke="#d8d1c5" stroke-width="0.9"/>
+  </g>
+  <text x="522" y="205" text-anchor="middle" font-family="sans-serif" font-size="10" letter-spacing="4" fill="#8e8474">MENU PERJAMUAN</text>
+  <line x1="485" y1="220" x2="560" y2="220" stroke="#d8d1c5" stroke-width="1"/>
+  <text x="522" y="265" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#2c2c2c">Alya &amp; Radit</text>
+  <text x="522" y="305" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#8e8474">Hidangan Pembuka</text>
+  <text x="522" y="335" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#8e8474">Sajian Utama</text>
+  <text x="522" y="365" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#8e8474">Pencuci Mulut</text>
+  <text x="522" y="420" text-anchor="middle" font-family="sans-serif" font-size="9" letter-spacing="3" fill="#8e8474">14 FEBRUARI 2027</text>
+  <!-- Crystal glass top-down -->
+  <circle cx="670" cy="185" r="42" fill="#faf8f4" fill-opacity="0.55" stroke="#8e8474" stroke-width="1.2"/>
+  <circle cx="670" cy="185" r="18" fill="none" stroke="#d8d1c5" stroke-width="1"/>
+  <!-- Candle holder top-down -->
+  <circle cx="150" cy="135" r="24" fill="#faf8f4" stroke="#8e8474" stroke-width="1.2"/>
+  <circle cx="150" cy="135" r="9" fill="#d8d1c5"/>
+</svg>

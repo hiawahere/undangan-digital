@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Alexander &amp; Elizabeth — Regency Lavender</title>
+  <meta name="description" content="Undangan pernikahan digital bergaya Regency klasik dengan palet lavender lembut, amplop renda bersegel lilin ungu, dan ilustrasi romantis." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=12" />
+</head>
+<body class="locked">
+
+  <!-- Top reading progress hairline -->
+  <div class="regency-progress" id="regencyProgress" aria-hidden="true"></div>
+
+  <!-- Floating Back & Music -->
+  <a href="../../index.html" class="float-pill back-pill" aria-label="Kembali ke katalog">← Katalog</a>
+  <button type="button" class="float-pill music-btn is-paused" id="musicBtn" aria-label="Putar atau jeda musik">
+    <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
+    </svg>
+    <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
+      <line x1="2" y1="2" x2="22" y2="22" />
+    </svg>
+  </button>
+
+  <!-- =========================================================
+       MAXIMIZED 3D LACE ENVELOPE & LAVENDER CURTAIN OPENING
+       ========================================================= -->
+  <div class="lace-overlay" id="laceOverlay" role="dialog" aria-label="Amplop Pembuka Undangan">
+    <!-- 2-sided hinged 3D book / folio covers -->
+    <div class="reg-curtain rc-l" aria-hidden="true">
+      <div class="folio-border"></div>
+      <div class="folio-ornament">A</div>
+    </div>
+    <div class="reg-curtain rc-r" aria-hidden="true">
+      <div class="folio-border"></div>
+      <div class="folio-ornament">E</div>
+    </div>
+    <div class="folio-spine-shadow" aria-hidden="true"></div>
+
+    <div class="lace-scene">
+      <div class="monogram-oval top-crest"><span>A</span><i>&amp;</i><span>E</span></div>
+      <p class="env-kicker">UNDANGAN PERNIKAHAN</p>
+
+      <div class="env-3d-box" id="openEnvBtn" role="button" tabindex="0" aria-label="Ketuk segel untuk membuka undangan">
+        <!-- Inner rising Regency card -->
+        <div class="env-inner-letter" aria-hidden="true">
+          <img src="assets/regency-manor.jpg" alt="" class="inner-letter-thumb" />
+          <p class="inner-letter-names" data-bind="coupleNames">Alexander &amp; Elizabeth</p>
+          <span class="inner-letter-date" data-bind="fullDateLabel">18 Juli 2027</span>
+        </div>
+
+        <!-- Envelope body & folded diagonal side/bottom flaps with fine gold creases -->
+        <div class="env-body">
+          <span class="env-linen-tex" aria-hidden="true"></span>
+          <span class="env-side-l" aria-hidden="true"></span>
+          <span class="env-side-r" aria-hidden="true"></span>
+          <span class="env-bottom-pocket" aria-hidden="true"></span>
+          <span class="env-gold-hairline" aria-hidden="true"></span>
+        </div>
+
+        <!-- Hinged 3D top V-flap with real scalloped eyelet SVG lace border -->
+        <div class="env-top-flap-wrap" aria-hidden="true">
+          <div class="env-top-flap"></div>
+          <svg class="env-lace-svg" viewBox="0 0 326 135" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <pattern id="eyeletLace" width="16" height="16" patternUnits="userSpaceOnUse">
+                <circle cx="8" cy="10" r="6" fill="#ffffff" opacity="0.96"/>
+                <circle cx="8" cy="10" r="2.1" fill="#e8dfd6"/>
+                <circle cx="8" cy="4" r="1.4" fill="#d9cfc4"/>
+              </pattern>
+            </defs>
+            <!-- Left diagonal lace band -->
+            <line x1="0" y1="0" x2="163" y2="132" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity="0.94"/>
+            <line x1="0" y1="0" x2="163" y2="132" stroke="#d8cec4" stroke-width="1.2" stroke-dasharray="3 4"/>
+            <line x1="0" y1="2" x2="163" y2="134" stroke="#ffffff" stroke-width="8" stroke-dasharray="1 11" stroke-linecap="round"/>
+            <!-- Right diagonal lace band -->
+            <line x1="326" y1="0" x2="163" y2="132" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity="0.94"/>
+            <line x1="326" y1="0" x2="163" y2="132" stroke="#d8cec4" stroke-width="1.2" stroke-dasharray="3 4"/>
+            <line x1="326" y1="2" x2="163" y2="134" stroke="#ffffff" stroke-width="8" stroke-dasharray="1 11" stroke-linecap="round"/>
+            <!-- Gold hairline edge inside flap -->
+            <polyline points="14,2 163,118 312,2" fill="none" stroke="rgba(184,159,124,0.55)" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <!-- Delicate lavender sprig tucked beneath the wax seal -->
+        <svg class="env-lavender-sprig" viewBox="0 0 90 120" fill="none" aria-hidden="true">
+          <path d="M22 112 C34 80, 50 48, 70 16" stroke="#7d846c" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M28 96 C20 88, 18 78, 26 74" stroke="#7d846c" stroke-width="1.2"/>
+          <ellipse cx="64" cy="24" rx="5" ry="3.2" transform="rotate(-35 64 24)" fill="#9b86b0"/>
+          <ellipse cx="58" cy="34" rx="5.5" ry="3.5" transform="rotate(-30 58 34)" fill="#8d78a3"/>
+          <ellipse cx="66" cy="38" rx="4.8" ry="3" transform="rotate(-40 66 38)" fill="#ad9bc0"/>
+          <ellipse cx="52" cy="46" rx="5.5" ry="3.5" transform="rotate(-25 52 46)" fill="#9b86b0"/>
+          <ellipse cx="60" cy="50" rx="5" ry="3.2" transform="rotate(-35 60 50)" fill="#7f6a94"/>
+          <ellipse cx="46" cy="58" rx="5.2" ry="3.2" transform="rotate(-22 46 58)" fill="#ad9bc0"/>
+          <ellipse cx="54" cy="64" rx="4.8" ry="3" transform="rotate(-32 54 64)" fill="#917da6"/>
+          <ellipse cx="41" cy="72" rx="4.5" ry="2.8" transform="rotate(-18 41 72)" fill="#9b86b0"/>
+        </svg>
+
+        <!-- Postmark stamp detail -->
+        <div class="env-postmark" aria-hidden="true">
+          <span>18 · VII</span>
+          <small>2027</small>
+        </div>
+
+        <!-- Burst halo & photorealistic melted lavender wax seal -->
+        <span class="seal-burst" aria-hidden="true"></span>
+        <div class="lavender-seal-btn">
+          <span class="seal-ring" aria-hidden="true"></span>
+          <img src="assets/lavender-wax-seal.png?v=10" alt="Segel lilin lavender" class="real-wax-seal main-seal" />
+        </div>
+      </div>
+
+      <div class="env-guest-banner">
+        <small>Kepada Yth.</small>
+        <strong id="openingGuest">Bapak/Ibu/Saudara/i</strong>
+      </div>
+
+      <p class="env-tap-note">Ketuk segel lilin ungu untuk membuka</p>
+      <p class="env-with-love">Dengan penuh kasih, <em data-bind="coupleNames">Alexander &amp; Elizabeth</em></p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN REGENCY INVITATION COLUMN
+       ========================================================= -->
+  <div class="page-backdrop">
+    <main class="regency-sheet">
+
+      <!-- Ambient floating lavender petals -->
+      <div class="petal-layer" aria-hidden="true">
+        <span class="lp l1"></span><span class="lp l2"></span>
+        <span class="lp l3"></span><span class="lp l4"></span>
+      </div>
+
+      <!-- 1. HERO ESTATE & WISTERIA -->
+      <section class="sec-hero">
+        <img src="assets/regency-manor.jpg" alt="Istana taman Regency dengan bunga lavender" class="hero-bg" decoding="async" fetchpriority="high" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-bottom-scrim" aria-hidden="true"></div>
+        <div class="hero-inner-border" aria-hidden="true"></div>
+
+        <div class="hero-copy">
+          <div class="monogram-oval sm craft-el" style="--d:180ms;"><span>A</span><i>&amp;</i><span>E</span></div>
+          <p class="hero-kicker craft-el" style="--d:260ms;">THE WEDDING OF</p>
+          <h1 class="hero-script">
+            <span class="craft-el" style="--d:360ms;" data-bind="bride">Alexander</span>
+            <em class="craft-el" style="--d:500ms;">&amp;</em>
+            <span class="craft-el" style="--d:640ms;" data-bind="groom">Elizabeth</span>
+          </h1>
+          <p class="hero-date craft-el" style="--d:780ms;" data-bind="fullDateLabel">18 Juli 2027</p>
+        </div>
+
+        <div class="hero-bottom-card craft-el" style="--d:920ms;">
+          <p class="hero-quote">“Dua jiwa dalam satu harmoni, melangkah bersama menuju babak terindah.”</p>
+          <p class="hero-guest-line" id="heroGuestBottom">Kepada Yth. <strong>Bapak/Ibu/Saudara/i</strong></p>
+          <a href="#surat" class="hero-scroll-cta" aria-label="Gulir ke undangan">
+            <span>Gulir ke Bawah</span>
+            <i>↓</i>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. INVITATION LETTER CARD (WITH LAVENDER WAX SEAL) -->
+      <section class="sec-letter reveal" id="surat">
+        <img src="assets/lavender-wax-seal.png?v=10" alt="" class="real-wax-seal seal-pin" aria-hidden="true" />
+        <div class="parchment-frame">
+          <h2 class="script-title">Keluarga &amp; Sahabat Tercinta</h2>
+          <p class="guest-tag" id="heroGuestPill">Kepada Yth. <strong>Bapak/Ibu/Saudara/i</strong></p>
+          <p class="body-serif">
+            Dengan penuh rasa syukur dan kebahagiaan, kami mengundang Anda untuk merayakan hari paling istimewa dalam hidup kami —
+          </p>
+          <p class="date-italic" data-bind="shortDate">18 / 07 / 2027</p>
+          <p class="body-serif">
+            Merupakan kehormatan besar bagi kami apabila Anda berkenan hadir, berbagi doa, dan mengukir kenangan indah bersama kami.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. SUSUNAN ACARA + ANTIQUE BOOKS & CANDLE -->
+      <section class="sec-program reveal">
+        <h2 class="script-title">Susunan Acara</h2>
+
+        <div class="prog-timeline">
+          <span class="prog-stem" aria-hidden="true"></span>
+          <div class="prog-row">
+            <div class="prog-ico" aria-hidden="true">🥂</div>
+            <i class="prog-dot"></i>
+            <div class="prog-txt"><strong>16.30</strong><span>Penyambutan Tamu</span></div>
+          </div>
+          <div class="prog-row">
+            <div class="prog-ico" aria-hidden="true">💍</div>
+            <i class="prog-dot"></i>
+            <div class="prog-txt"><strong>17.00</strong><span>Akad &amp; Pemberkatan</span></div>
+          </div>
+          <div class="prog-row">
+            <div class="prog-ico" aria-hidden="true">🍽</div>
+            <i class="prog-dot"></i>
+            <div class="prog-txt"><strong>18.30</strong><span>Jamuan Malam</span></div>
+          </div>
+          <div class="prog-row">
+            <div class="prog-ico" aria-hidden="true">✨</div>
+            <i class="prog-dot"></i>
+            <div class="prog-txt"><strong>22.00</strong><span>Penutup Malam</span></div>
+          </div>
+        </div>
+
+        <div class="books-art-wrap">
+          <img src="assets/regency-books.jpg" alt="Buku antik berpita lavender, lilin, dan jam saku emas" loading="lazy" decoding="async" />
+        </div>
+      </section>
+
+      <!-- 4. LOKASI ACARA -->
+      <section class="sec-venue reveal">
+        <h2 class="script-title">Lokasi Acara</h2>
+        <div class="venue-frame">
+          <img src="assets/regency-manor.jpg" alt="Istana taman lokasi pernikahan" loading="lazy" decoding="async" />
+        </div>
+        <p class="venue-name" data-bind="venueName">Miracleon Great Hall &amp; Gardens</p>
+        <p class="venue-addr" data-bind="venueAddress">Jl. Taman Lavender Indah No. 25, Bandung</p>
+        <a href="https://maps.google.com/?q=Bandung" target="_blank" rel="noopener noreferrer" class="btn-plum" id="mapsLink">
+          Lihat Peta Lokasi
+        </a>
+      </section>
+
+      <!-- 5. DRESS CODE & ANIMASI PERTEMUAN MEMPELAI -->
+      <section class="sec-dress reveal" id="pertemuan">
+        <h2 class="script-title">Pertemuan &amp; Dress Code</h2>
+        <p class="body-serif">
+          Dua langkah yang dipertemukan dalam satu harmoni warna lembut:
+        </p>
+
+        <div class="meet-stage" id="meetStage">
+          <div class="meet-aura" aria-hidden="true"></div>
+          <div class="meet-whole-wrap">
+            <img src="assets/regency-dresscode.jpg" alt="Ilustrasi cat air kedua mempelai bergandengan tangan" class="meet-whole-img" loading="lazy" decoding="async" />
+          </div>
+          <div class="meet-hearts" aria-hidden="true">
+            <span class="mh h1">♥</span>
+            <span class="mh h2">✦</span>
+            <span class="mh h3">♥</span>
+          </div>
+        </div>
+
+        <button type="button" class="replay-meet-btn" id="replayMeetBtn">↻ Putar Ulang Pertemuan</button>
+
+        <div class="swatch-row" aria-label="Palet warna dress code">
+          <span style="background:#9a81a4" title="Dusty Lavender"></span>
+          <span style="background:#8a89b3" title="Wisteria Violet"></span>
+          <span style="background:#9ab1c4" title="Powder Blue"></span>
+          <span style="background:#c5d1dc" title="Misty Ice"></span>
+        </div>
+        <p class="body-serif sm">
+          Sesuai tradisi pernikahan, kami mohon kesediaan tamu untuk menghindari busana berwarna putih polos agar momen mempelai tetap istimewa.
+        </p>
+      </section>
+
+      <!-- 6. TANDA KASIH & HARAPAN -->
+      <section class="sec-wishes-card reveal">
+        <img src="assets/lavender-wax-seal.png?v=10" alt="" class="real-wax-seal seal-pin" aria-hidden="true" />
+        <div class="parchment-frame">
+          <h2 class="script-title">Harapan &amp; Tanda Kasih</h2>
+          <p class="body-serif">
+            Hadiah terbaik bagi kami adalah kehadiran dan doa restu Anda. Apabila ingin berbagi tanda kasih, kami menyediakan opsi amplop digital:
+          </p>
+          <button type="button" class="btn-plum sm" id="openGiftBtn">Lihat Rekening</button>
+          <p class="body-serif sm spaced">
+            Kami sangat menantikan suasana hangat, penuh senyum, dan kekeluargaan di hari bahagia kami.
+          </p>
+        </div>
+      </section>
+
+      <!-- 7. INLINE RSVP FORM & UCAPAN -->
+      <section class="sec-rsvp reveal" id="rsvp">
+        <h2 class="script-title">Formulir Tamu</h2>
+        <form id="rsvpForm" class="paper-form">
+          <label class="paper-field">
+            <span>1. Nama Lengkap</span>
+            <input type="text" id="rsvpName" required maxlength="60" placeholder="Nama lengkap Anda" />
+          </label>
+
+          <div class="paper-field">
+            <span>2. Konfirmasi Kehadiran</span>
+            <div class="radio-row">
+              <label><input type="radio" name="att" value="Hadir" checked /> Hadir</label>
+              <label><input type="radio" name="att" value="Berhalangan" /> Belum bisa hadir</label>
+            </div>
+          </div>
+
+          <label class="paper-field">
+            <span>3. Doa &amp; Ucapan</span>
+            <textarea id="rsvpWish" rows="2" required maxlength="240" placeholder="Tuliskan doa terbaik Anda..."></textarea>
+          </label>
+
+          <button type="submit" class="btn-plum full">Kirim Konfirmasi</button>
+        </form>
+
+        <div class="wishes-wrap">
+          <p class="wishes-head">Doa &amp; Ucapan (<span id="wishCount">0</span>)</p>
+          <div class="wishes-list" id="wishesList"></div>
+        </div>
+      </section>
+
+      <!-- 8. COUNTDOWN & HEART CAMEO FOOTER -->
+      <section class="sec-countdown reveal">
+        <div class="cd-frame">
+          <p class="cd-script">Menuju hari bahagia</p>
+          <div class="cd-row" aria-label="Hitung mundur">
+            <div><strong id="cdDays">00</strong><span>hari</span></div>
+            <i>:</i>
+            <div><strong id="cdHours">00</strong><span>jam</span></div>
+            <i>:</i>
+            <div><strong id="cdMins">00</strong><span>menit</span></div>
+            <i>:</i>
+            <div><strong id="cdSecs">00</strong><span>detik</span></div>
+          </div>
+        </div>
+
+        <footer class="heart-footer">
+          <div class="cameo-oval" aria-hidden="true">
+            <svg viewBox="0 0 36 44" fill="#2c2429">
+              <circle cx="18" cy="14" r="6" />
+              <path d="M9 36 C10 24, 14 21, 18 21 C22 21, 26 24, 27 36 Z" />
+            </svg>
+          </div>
+          <p class="footer-names" data-bind="coupleNames">Alexander &amp; Elizabeth</p>
+          <p class="footer-meta">18 . 07 . 2027 · REGENCY LAVENDER</p>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Gift Modal -->
+  <div class="modal-overlay" id="giftModal" hidden role="dialog" aria-modal="true" aria-label="Amplop Digital">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeGiftBtn" aria-label="Tutup">&times;</button>
+      <h3 class="script-title">Tanda Kasih</h3>
+      <p class="modal-sub">Bank BCA · a.n. Elizabeth Putri</p>
+      <div class="acct-box">
+        <strong id="acctNum">7720 9876 5432</strong>
+        <button type="button" class="btn-plum sm" id="copyAcctBtn">Salin Nomor</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=12" defer></script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Alya &amp; Radit — The First Dance</title>
+  <meta name="description" content="Undangan pernikahan animasi bercerita bergaya monokrom klasik — The First Dance." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=7" />
+</head>
+<body class="locked">
+
+  <!-- =========================================================
+       OPENING OVERLAY: 3D ILLUSTRATED DOUBLE DOORS
+       ========================================================= -->
+  <div class="doors-overlay" id="doorsOverlay" role="dialog" aria-label="Pembuka Undangan">
+    <div class="doors-paper">
+      <div class="doors-stage-9x16" id="doorsZoomFrame">
+        <img src="assets/doors-stairs.jpg" alt="Pintu ganda klasik dan tangga besi tempa" class="doors-bg-img" />
+
+        <div class="doors-header">
+          <span class="dh-serif">THE</span>
+          <span class="dh-script">First Dance</span>
+          <p class="dh-guest" id="openingGuest">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        </div>
+
+        <div class="door-hotspot" id="doorStage" tabindex="0" role="button" aria-label="Buka Pintu Undangan">
+          <div class="door-interior">
+            <img src="assets/plaster-chandelier.jpg" alt="" class="door-interior-img" />
+          </div>
+          <div class="door-leaf leaf-left">
+            <img src="assets/door-left.jpg" alt="" />
+          </div>
+          <div class="door-leaf leaf-right">
+            <img src="assets/door-right.jpg" alt="" />
+          </div>
+        </div>
+
+        <button type="button" class="open-door-btn" id="openDoorBtn">Buka Pintu Kisah</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FULLSCREEN NO-SCROLL STORYBOOK ANIMATION DECK (6 BABAK)
+       ========================================================= -->
+  <div class="stage-viewport">
+    <main class="cinema-frame" id="cinemaDeck" aria-live="polite">
+
+      <!-- Subtle vintage film grain -->
+      <div class="paper-grain" aria-hidden="true"></div>
+
+      <!-- Top Story Progress Bars & Controls -->
+      <header class="deck-topbar">
+        <div class="progress-bars" id="progressBars" role="tablist" aria-label="Babak Kisah Undangan">
+          <button type="button" class="pbar is-active" data-goto="0" aria-label="Babak 1: Awal Kisah"></button>
+          <button type="button" class="pbar" data-goto="1" aria-label="Babak 2: Tarian Pertama"></button>
+          <button type="button" class="pbar" data-goto="2" aria-label="Babak 3: Iringan Musik"></button>
+          <button type="button" class="pbar" data-goto="3" aria-label="Babak 4: Susunan Acara"></button>
+          <button type="button" class="pbar" data-goto="4" aria-label="Babak 5: Perayaan Malam"></button>
+          <button type="button" class="pbar" data-goto="5" aria-label="Babak 6: Doa dan RSVP"></button>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="../../index.html" class="back-catalog-pill" aria-label="Kembali ke katalog">← Katalog</a>
+          <div class="topbar-right">
+            <span class="scene-counter" id="sceneCounter">BABAK I / VI</span>
+            <button type="button" class="music-mini-btn is-paused" id="musicBtn" aria-label="Putar atau jeda musik">
+              <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+              <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+                <line x1="2" y1="2" x2="22" y2="22" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- =====================================================
+           BABAK I: AWAL KISAH — PROFIL MEMPELAI
+           ===================================================== -->
+      <section class="deck-slide is-active" data-slide="0" aria-label="Babak 1: Awal Kisah">
+        <img src="assets/plaster-chandelier.jpg" alt="" class="slide-bg ken-slow" aria-hidden="true" />
+        <div class="spotlight-pulse" aria-hidden="true"></div>
+        <div class="dust-layer" aria-hidden="true">
+          <span class="dust d1"></span><span class="dust d2"></span><span class="dust d3"></span>
+          <span class="dust d4"></span><span class="dust d5"></span>
+        </div>
+
+        <div class="slide-content center-stack">
+          <div class="crest-badge anim-up" style="--d:60ms;" aria-hidden="true">
+            <svg viewBox="0 0 80 42" fill="none" stroke="currentColor" stroke-width="1.1">
+              <path d="M6 21 H26 M54 21 H74" opacity="0.5" />
+              <circle cx="40" cy="21" r="14" opacity="0.55" />
+              <text x="40" y="25" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="13" fill="currentColor" stroke="none">A&amp;R</text>
+            </svg>
+          </div>
+
+          <p class="kicker anim-up" style="--d:140ms;">BABAK I · AWAL KISAH</p>
+          <p class="story-whisper anim-up" style="--d:240ms;">
+            “Dari ribuan langkah di dunia, takdir mempertemukan dua hati dalam satu irama.”
+          </p>
+
+          <div class="couple-stack">
+            <h1 class="script-md anim-up" style="--d:380ms;" data-bind="brideFull">Alya Putri Maharani</h1>
+            <p class="parents-note anim-up" style="--d:460ms;" data-bind="brideParents">Putri pertama dari Bpk. Hendra Wijaya &amp; Ibu Ratna Dewi</p>
+
+            <span class="amp-italic anim-up" style="--d:540ms;">&amp;</span>
+
+            <h2 class="script-md anim-up" style="--d:620ms;" data-bind="groomFull">Raditya Pratama</h2>
+            <p class="parents-note anim-up" style="--d:700ms;" data-bind="groomParents">Putra kedua dari Bpk. Budi Santoso &amp; Ibu Sari Kusuma</p>
+          </div>
+
+          <div class="ink-rule anim-line" style="--d:800ms;"></div>
+          <p class="invite-lead anim-up" style="--d:880ms;">
+            Assalamu'alaikum Wr. Wb. Dengan memohon rahmat Tuhan Yang Maha Esa, kami mengundang Anda menyaksikan awal babak baru kami.
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           BABAK II: TARIAN PERTAMA — SAVE THE DATE & COUNTDOWN
+           ===================================================== -->
+      <section class="deck-slide" data-slide="1" aria-label="Babak 2: Tarian Pertama">
+        <img src="assets/plaster-chandelier.jpg" alt="" class="slide-bg" aria-hidden="true" />
+
+        <!-- Drifting ink petals accompanying the waltz -->
+        <div class="petals-layer" aria-hidden="true">
+          <span class="petal p1"></span><span class="petal p2"></span>
+          <span class="petal p3"></span><span class="petal p4"></span>
+        </div>
+
+        <!-- Nano Banana Waltzing Couple with 3D ballroom sway, floor shadow & spotlight -->
+        <div class="waltz-stage" aria-hidden="true">
+          <div class="waltz-spot"></div>
+          <div class="waltz-floor-shadow"></div>
+          <img src="assets/couple-sprite.png?v=7" alt="Pasangan berdansa waltz" class="actor-couple" />
+        </div>
+
+        <div class="slide-content top-stack">
+          <p class="kicker anim-up" style="--d:80ms;">BABAK II · THE FIRST DANCE</p>
+          <p class="story-whisper compact anim-up" style="--d:160ms;">
+            “Pada hari yang telah dinanti, kami memulai tarian pertama sebagai sepasang suami istri.”
+          </p>
+
+          <div class="date-banner anim-up" style="--d:260ms;">
+            <span data-bind="dayNameUpper">SABTU</span>
+            <strong data-bind="dayNumber">23</strong>
+            <span data-bind="year">2027</span>
+          </div>
+          <p class="month-sub anim-up" style="--d:340ms;" data-bind="monthYearUpper">OKTOBER 2027</p>
+
+          <div class="bare-countdown anim-up" style="--d:440ms;" aria-label="Hitung mundur">
+            <div><span id="cdDays">00</span><small>HARI</small></div>
+            <em>:</em>
+            <div><span id="cdHours">00</span><small>JAM</small></div>
+            <em>:</em>
+            <div><span id="cdMinutes">00</span><small>MENIT</small></div>
+            <em>:</em>
+            <div><span id="cdSeconds">00</span><small>DETIK</small></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           BABAK III: IRINGAN MUSIK — WAKTU & LOKASI ACARA
+           ===================================================== -->
+      <section class="deck-slide" data-slide="2" aria-label="Babak 3: Iringan Musik dan Lokasi">
+        <img src="assets/plaster-chandelier.jpg" alt="" class="slide-bg" aria-hidden="true" />
+
+        <!-- Foreground Pillar & Nano Banana Tuba Musician marching with musical notes -->
+        <img src="assets/pillar-sprite.svg?v=6" alt="" class="actor-pillar" aria-hidden="true" />
+        <img src="assets/tuba-sprite.png?v=6" alt="Pemain musik tuba berjalan" class="actor-tuba" />
+        <div class="notes-float" aria-hidden="true">
+          <span class="fn n1">♪</span>
+          <span class="fn n2">♫</span>
+          <span class="fn n3">♬</span>
+          <span class="fn n4">♪</span>
+        </div>
+
+        <div class="slide-content top-stack">
+          <p class="kicker anim-up" style="--d:80ms;">BABAK III · IRINGAN PERAYAAN</p>
+          <p class="story-whisper compact anim-up" style="--d:160ms;">
+            “Alunan musik telah disiapkan untuk menyambut langkah hangat kehadiran Anda di:”
+          </p>
+
+          <div class="event-pair anim-up" style="--d:260ms;">
+            <div>
+              <span class="mini-label">PEMBERKATAN / AKAD</span>
+              <strong data-bind="ceremonyTime">16.00 WIB</strong>
+            </div>
+            <span class="pair-sep"></span>
+            <div>
+              <span class="mini-label">RESEPSI</span>
+              <strong data-bind="receptionTime">18.30 WIB</strong>
+            </div>
+          </div>
+
+          <p class="venue-name anim-up" style="--d:350ms;" data-bind="venueName">Ballroom Château de Lumière</p>
+          <p class="venue-addr anim-up" style="--d:420ms;" data-bind="venueAddress">Jl. Taman Kemang Selatan No. 88, Jakarta Selatan</p>
+          <a href="https://maps.google.com/?q=Kemang+Jakarta+Selatan" target="_blank" rel="noopener noreferrer" class="ink-link anim-up" style="--d:490ms;" id="mapsLink">
+            Petunjuk Lokasi di Peta ↗
+          </a>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           BABAK IV: CAHAYA LILIN — RANGKAIAN ACARA
+           ===================================================== -->
+      <section class="deck-slide" data-slide="3" aria-label="Babak 4: Susunan Acara">
+        <img src="assets/candle-dance.jpg" alt="Suasana ballroom berlilin" class="slide-bg ken-slow" />
+        <div class="soft-top-scrim" aria-hidden="true"></div>
+        <span class="candle-halo dance-candle" aria-hidden="true"></span>
+
+        <div class="slide-content top-left-stack">
+          <p class="kicker anim-up" style="--d:80ms;">BABAK IV · CAHAYA MALAM</p>
+          <h2 class="script-md anim-up" style="--d:160ms;">Susunan Momen Berharga</h2>
+          <p class="story-whisper left-align anim-up" style="--d:230ms;">
+            Setiap jam di malam itu akan kami kenang selamanya:
+          </p>
+
+          <div class="timeline-story">
+            <span class="tl-stem anim-stem" style="--d:260ms;" aria-hidden="true"></span>
+            <div class="tl-item anim-up" style="--d:320ms;">
+              <i class="tm-dot"></i>
+              <div>
+                <strong>16.00 · Pemberkatan / Akad</strong>
+                <small>Janji suci di hadapan keluarga</small>
+              </div>
+            </div>
+            <div class="tl-item anim-up" style="--d:440ms;">
+              <i class="tm-dot"></i>
+              <div>
+                <strong>17.30 · Ramah Tamah</strong>
+                <small>Menyapa hangat kerabat &amp; sahabat</small>
+              </div>
+            </div>
+            <div class="tl-item anim-up" style="--d:560ms;">
+              <i class="tm-dot"></i>
+              <div>
+                <strong>18.30 · Jamuan Malam</strong>
+                <small>Santap malam di bawah cahaya lilin</small>
+              </div>
+            </div>
+            <div class="tl-item anim-up" style="--d:680ms;">
+              <i class="tm-dot"></i>
+              <div>
+                <strong>20.00 · The First Dance</strong>
+                <small>Tarian pertama kedua mempelai</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           BABAK V: PERAYAAN MALAM — KEMBANG API & HARAPAN
+           ===================================================== -->
+      <section class="deck-slide" data-slide="4" aria-label="Babak 5: Perayaan dan Kembang Api">
+        <img src="assets/window-stairs.jpg" alt="Jendela lengkung malam dan tangga melingkar" class="slide-bg" />
+        <canvas id="windowFireworks" class="window-fw-canvas" aria-hidden="true"></canvas>
+        <span class="candle-halo window-candle" aria-hidden="true"></span>
+
+        <div class="window-lockup">
+          <span class="wt-kicker anim-up" style="--d:100ms;">BABAK V · PERAYAAN SEUMUR HIDUP</span>
+          <span class="wt-serif anim-wipe" style="--d:240ms;">THE FIRST</span>
+          <span class="wt-script anim-wipe" style="--d:420ms;">Dance</span>
+          <p class="wt-names anim-up" style="--d:620ms;" data-bind="coupleNames">Alya &amp; Radit</p>
+          <p class="wt-date anim-up" style="--d:720ms;" data-bind="shortDate">23 . 10 . 2027</p>
+          <p class="wt-bless anim-up" style="--d:840ms;">
+            “Sebagaimana kembang api menerangi langit malam, kehadiran dan doa restu Anda adalah cahaya terindah bagi perjalanan kami.”
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           BABAK VI: JEJAK DOA ANDA — RSVP & UCAPAN
+           ===================================================== -->
+      <section class="deck-slide" data-slide="5" aria-label="Babak 6: RSVP dan Ucapan">
+        <img src="assets/plaster-chandelier.jpg" alt="" class="slide-bg" aria-hidden="true" />
+        <div class="slide-content rsvp-stack">
+          <div class="seal-icon anim-up" style="--d:60ms;" aria-hidden="true">
+            <svg viewBox="0 0 44 32" fill="none" stroke="currentColor" stroke-width="1.2">
+              <rect x="2" y="2" width="40" height="28" rx="2" />
+              <path d="M2 4 L22 18 L42 4" />
+              <circle cx="22" cy="18" r="3.5" fill="#222224" />
+            </svg>
+          </div>
+
+          <p class="kicker anim-up" style="--d:130ms;">BABAK VI · JADILAH BAGIAN DARI KISAH KAMI</p>
+          <h2 class="script-md anim-up" style="--d:210ms;">Titipkan Doa &amp; Kehadiran</h2>
+          <p class="rsvp-desc anim-up" style="--d:290ms;">
+            Mohon konfirmasikan kehadiran Anda sebelum 07 Oktober 2027 agar kami dapat menyambut Anda dengan hangat.
+          </p>
+
+          <div class="confirmed-pill" id="confirmedPill" hidden></div>
+
+          <button type="button" class="open-door-btn rsvp-cta anim-up" style="--d:360ms;" id="openRsvpBtn">
+            Konfirmasi &amp; Tulis Ucapan
+          </button>
+
+          <div class="wishes-wrap anim-up" style="--d:440ms;">
+            <p class="wishes-title">Jejak Doa Tamu (<span id="wishCount">0</span>)</p>
+            <div class="wishes-list" id="wishesList"></div>
+            <p class="wishes-empty" id="wishesEmpty">Jadilah yang pertama menuliskan doa untuk kedua mempelai.</p>
+          </div>
+
+          <p class="footer-note anim-up" style="--d:520ms;">Turut Mengundang: Segenap Keluarga Besar</p>
+        </div>
+      </section>
+
+      <!-- Bottom Story Navigation Bar -->
+      <nav class="deck-nav" aria-label="Navigasi Babak Undangan">
+        <button type="button" class="nav-pill" id="prevSlideBtn" disabled>← Kembali</button>
+        <button type="button" class="nav-pill nav-primary" id="nextSlideBtn">Lanjut: Tarian Pertama →</button>
+      </nav>
+
+    </main>
+  </div>
+
+  <!-- RSVP Modal -->
+  <div class="modal-overlay" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsvpModalTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeRsvpBtn" aria-label="Tutup">&times;</button>
+      <p class="kicker">RSVP &amp; UCAPAN</p>
+      <h3 id="rsvpModalTitle">Konfirmasi Kehadiran</h3>
+      <form id="rsvpForm" novalidate>
+        <label class="field">
+          <span>Nama Lengkap *</span>
+          <input type="text" id="rsvpName" required maxlength="60" placeholder="Contoh: Budi Santoso" />
+          <small class="field-error" id="rsvpNameError" hidden>Mohon isi nama lengkap Anda.</small>
+        </label>
+        <div class="field">
+          <span>Kehadiran *</span>
+          <div class="att-row">
+            <button type="button" class="att-btn is-selected" data-status="Hadir">Ya, Hadir</button>
+            <button type="button" class="att-btn" data-status="Tidak Hadir">Belum Bisa</button>
+          </div>
+          <input type="hidden" id="rsvpStatus" value="Hadir" />
+        </div>
+        <label class="field" id="guestCountField">
+          <span>Jumlah Tamu</span>
+          <select id="rsvpCount">
+            <option value="1">1 Orang</option>
+            <option value="2">2 Orang</option>
+            <option value="3">3 Orang</option>
+            <option value="4">4 Orang</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Ucapan &amp; Doa</span>
+          <textarea id="rsvpMessage" rows="3" maxlength="260" placeholder="Tuliskan doa terbaik Anda..."></textarea>
+        </label>
+        <button type="submit" class="open-door-btn full-width">Kirim Konfirmasi</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=6"></script>
+</body>
+</html>

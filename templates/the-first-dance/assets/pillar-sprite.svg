@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 1280" width="140" height="1280">
+  <defs>
+    <linearGradient id="shaft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6b6a67"/>
+      <stop offset="28%" stop-color="#9e9d99"/>
+      <stop offset="52%" stop-color="#c4c3bf"/>
+      <stop offset="78%" stop-color="#878682"/>
+      <stop offset="100%" stop-color="#555452"/>
+    </linearGradient>
+    <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5e5d5a"/>
+      <stop offset="45%" stop-color="#b4b3af"/>
+      <stop offset="100%" stop-color="#4e4d4b"/>
+    </linearGradient>
+  </defs>
+  <!-- Upper arch vault springer -->
+  <path d="M12 0 H128 L112 165 H28 Z" fill="url(#capGrad)" stroke="#2c2c2e" stroke-width="2" opacity="0.92"/>
+  <path d="M26 0 L38 160 M54 0 L58 160 M86 0 L82 160 M114 0 L102 160" stroke="#2c2c2e" stroke-width="1.6" opacity="0.55"/>
+  <!-- Corinthian capital -->
+  <path d="M14 165 H126 L116 196 H24 Z" fill="url(#capGrad)" stroke="#2c2c2e" stroke-width="2"/>
+  <path d="M22 196 C14 238, 22 285, 32 320 H108 C118 285, 126 238, 118 196 Z" fill="url(#capGrad)" stroke="#2c2c2e" stroke-width="2"/>
+  <!-- Stylized acanthus scrolls -->
+  <g fill="none" stroke="#2c2c2e" stroke-width="2" opacity="0.72">
+    <path d="M28 212 C42 206, 48 225, 36 236 C26 244, 34 260, 48 256"/>
+    <path d="M112 212 C98 206, 92 225, 104 236 C114 244, 106 260, 92 256"/>
+    <path d="M52 214 C62 204, 78 204, 88 214 C82 238, 58 238, 52 214 Z"/>
+    <path d="M40 272 C55 258, 85 258, 100 272 C92 296, 48 296, 40 272 Z"/>
+  </g>
+  <!-- Necking rings -->
+  <rect x="26" y="320" width="88" height="16" rx="7" fill="#5b5a57" stroke="#2c2c2e" stroke-width="2"/>
+  <rect x="30" y="336" width="80" height="10" rx="4" fill="#8b8a86" stroke="#2c2c2e" stroke-width="1.5"/>
+  <!-- Fluted column shaft -->
+  <rect x="32" y="346" width="76" height="934" fill="url(#shaft)" stroke="#2c2c2e" stroke-width="2"/>
+  <line x1="48" y1="348" x2="48" y2="1280" stroke="#3c3c3e" stroke-width="1.2" opacity="0.35"/>
+  <line x1="64" y1="348" x2="64" y2="1280" stroke="#f5f4f0" stroke-width="1.4" opacity="0.35"/>
+  <line x1="82" y1="348" x2="82" y2="1280" stroke="#3c3c3e" stroke-width="1.2" opacity="0.35"/>
+  <line x1="96" y1="348" x2="96" y2="1280" stroke="#222224" stroke-width="1.4" opacity="0.3"/>
+</svg>

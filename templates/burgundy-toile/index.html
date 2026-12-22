@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lucia &amp; Daniel — Burgundy Toile</title>
+  <meta name="description" content="Undangan pernikahan digital bergaya burgundy klasik dengan motif Toile de Jouy, amplop lengkung segel lilin emas, kertas robek, dan RSVP interaktif." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=6" />
+</head>
+<body class="locked">
+
+  <!-- Reading progress hairline -->
+  <div class="reading-line" id="readingLine" aria-hidden="true"></div>
+
+  <!-- Back to catalog pill -->
+  <a href="../../index.html" class="back-catalog-pill" aria-label="Kembali ke katalog">← Katalog</a>
+
+  <!-- Opening Burgundy Velvet Curtain & 3D Hinged Envelope Overlay -->
+  <div class="env-overlay" id="envOverlay" role="dialog" aria-label="Amplop Pembuka Undangan">
+    <div class="curtain curtain-l" aria-hidden="true"></div>
+    <div class="curtain curtain-r" aria-hidden="true"></div>
+
+    <div class="env-overlay-inner">
+      <p class="env-top-names" data-bind="coupleNames">Lucia &amp; Daniel</p>
+      <p class="env-guest" id="openingGuest">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+
+      <button type="button" class="env-stage" id="openEnvBtn" aria-label="Buka Amplop Undangan">
+        <div class="env-arch-frame">
+          <img src="assets/envelope-painting.jpg" alt="Lukisan pemandangan klasik" />
+        </div>
+        <div class="env-rising-card" aria-hidden="true">
+          <span>UNDANGAN</span>
+          <strong data-bind="coupleNames">Lucia &amp; Daniel</strong>
+          <small>08 · 08 · 2026</small>
+        </div>
+        <div class="env-pocket">
+          <span class="env-pocket-left"></span>
+          <span class="env-pocket-right"></span>
+          <span class="env-pocket-bottom"></span>
+        </div>
+        <div class="env-top-flap" aria-hidden="true"></div>
+        <span class="seal-burst" aria-hidden="true"></span>
+        <img src="assets/gold-wax-seal.png" alt="Segel lilin emas" class="env-seal" />
+      </button>
+
+      <p class="env-hint">Ketuk segel lilin untuk membuka undangan</p>
+    </div>
+  </div>
+
+  <!-- Main Invitation Column -->
+  <div class="page-backdrop">
+    <main class="toile-sheet">
+
+      <!-- Floating Gold Dust & Wine Petals Ambient Layer -->
+      <div class="ambient-layer" aria-hidden="true">
+        <span class="amb-petal ap1"></span>
+        <span class="amb-petal ap2"></span>
+        <span class="amb-petal ap3"></span>
+        <span class="amb-petal ap4"></span>
+        <span class="amb-spark as1"></span>
+        <span class="amb-spark as2"></span>
+        <span class="amb-spark as3"></span>
+        <span class="amb-spark as4"></span>
+      </div>
+
+      <!-- 1. HERO ARCHED BURGUNDY ENVELOPE -->
+      <section class="sec-hero reveal">
+        <div class="hero-crest" aria-hidden="true">
+          <span>L</span><i>&amp;</i><span>D</span>
+        </div>
+        <h1 class="hero-couple-serif" data-bind="coupleNames">Lucia &amp; Daniel</h1>
+        <p class="hero-guest-pill" id="heroGuestPill">Kepada Yth. <strong>Bapak/Ibu/Saudara/i</strong></p>
+
+        <div class="hero-arch-envelope">
+          <div class="arch-painting">
+            <img src="assets/envelope-painting.jpg" alt="Lukisan taman klasik" />
+          </div>
+          <div class="arch-burgundy-pocket">
+            <div class="pocket-flap-l"></div>
+            <div class="pocket-flap-r"></div>
+          </div>
+          <div class="seal-glint-wrap">
+            <img src="assets/gold-wax-seal.png" alt="" class="arch-seal" aria-hidden="true" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TORN PAPER MUSIC PLAYER -->
+      <section class="sec-player reveal">
+        <div class="torn-card player-card">
+          <p class="player-label">
+            Putar musik untuk menemani kisah kami
+            <span class="eq-bars" id="eqBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </p>
+          <div class="player-bar">
+            <span class="player-fill" id="playerFill"></span>
+          </div>
+          <div class="player-controls">
+            <button type="button" class="ctrl-icon" id="shuffleBtn" aria-label="Acak">⇄</button>
+            <button type="button" class="ctrl-icon" id="prevTrackBtn" aria-label="Sebelumnya">⏮</button>
+            <button type="button" class="ctrl-play" id="playToggleBtn" aria-label="Putar atau jeda musik">▶</button>
+            <button type="button" class="ctrl-icon" id="nextTrackBtn" aria-label="Berikutnya">⏭</button>
+            <button type="button" class="ctrl-icon" id="repeatBtn" aria-label="Ulangi">↻</button>
+          </div>
+        </div>
+        <img src="assets/anthurium-leaf.png" alt="" class="anthurium-deco a-right" aria-hidden="true" />
+      </section>
+
+      <!-- 3. COUPLE, PARENTS & QUOTE (TORN PAPER + VINTAGE LETTER + OLIVE TAG) -->
+      <section class="sec-couple reveal reveal-left">
+        <img src="assets/vintage-letter.jpg" alt="" class="letter-underlay" aria-hidden="true" />
+
+        <div class="torn-card couple-card">
+          <p class="verse-text">
+            “Taruhlah aku seperti meterai pada hatimu,<br />seperti meterai pada lenganmu.”
+          </p>
+          <p class="verse-ref">Dengan memohon rahmat &amp; ridho-Nya</p>
+
+          <div class="parents-grid">
+            <div>
+              <span class="p-kicker">MEMPELAI WANITA</span>
+              <p data-bind="brideParents">Putri Bpk. Hendra Wijaya<br />&amp; Ibu Ratna Dewi</p>
+            </div>
+            <div>
+              <span class="p-kicker">MEMPELAI PRIA</span>
+              <p data-bind="groomParents">Putra Bpk. Budi Santoso<br />&amp; Ibu Sari Kusuma</p>
+            </div>
+          </div>
+
+          <h2 class="couple-script">
+            <span data-bind="bride">Lucia</span>
+            <em>&amp;</em>
+            <span data-bind="groom">Daniel</span>
+          </h2>
+          <p class="invite-note">Dengan penuh hormat kami mengundang Anda hadir di hari bahagia pernikahan kami.</p>
+        </div>
+
+        <button type="button" class="olive-tassel-tag tag-calendar" id="addCalBtn">
+          <span>Simpan<br />Tanggal</span>
+          <i class="tassel-tail" aria-hidden="true"></i>
+        </button>
+      </section>
+
+      <!-- 4. MONTHLY CALENDAR (TORN PAPER + HEART DATE) -->
+      <section class="sec-calendar reveal reveal-right">
+        <div class="torn-card cal-card">
+          <p class="cal-quote">“Cinta telah menuliskan kisah kami, dan kami ingin Anda menjadi bagian dari bab terindah ini.”</p>
+          <p class="cal-script">Hari Bahagia</p>
+          <p class="cal-month" data-bind="monthYearUpper">AGUSTUS 2026</p>
+
+          <div class="cal-grid" aria-label="Kalender Agustus 2026">
+            <b>Sen</b><b>Sel</b><b>Rab</b><b>Kam</b><b>Jum</b><b>Sab</b><b>Min</b>
+            <span></span><span></span><span></span><span></span><span></span><span>1</span><span>2</span>
+            <span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span class="is-heart">8</span><span>9</span>
+            <span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span>
+            <span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span>
+            <span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span>
+          </div>
+        </div>
+        <img src="assets/anthurium-leaf.png" alt="" class="anthurium-deco a-cal" aria-hidden="true" />
+      </section>
+
+      <!-- 5. CEREMONY & RECEPTION (MINI BURGUNDY ENVELOPE + TORN CARD) -->
+      <section class="sec-venue reveal">
+        <img src="assets/bronze-wax-seal.png" alt="" class="wax-deco w-left" aria-hidden="true" />
+        <div class="mini-envelope" aria-hidden="true">
+          <img src="assets/gold-wax-seal.png" alt="" class="mini-env-seal" />
+        </div>
+
+        <div class="torn-card venue-card">
+          <p class="venue-kicker">AKAD &amp; RESEPSI</p>
+          <div class="venue-split">
+            <div class="v-time" data-bind="ceremonyTime">17.00 WIB</div>
+            <div class="v-sep"></div>
+            <div class="v-place">
+              <strong data-bind="venueName">Villa Verde Manzana</strong>
+              <span data-bind="venueAddress">Jl. Taman Kemang Selatan No. 12, Jakarta Selatan</span>
+            </div>
+          </div>
+          <a href="https://maps.google.com/?q=Kemang+Jakarta+Selatan" target="_blank" rel="noopener noreferrer" class="btn-wine-outline" id="mapsLink">
+            Lihat Lokasi ↗
+          </a>
+        </div>
+      </section>
+
+      <!-- 6. BURGUNDY ITINERARY CARD OVER VINTAGE LETTER -->
+      <section class="sec-itinerary reveal reveal-right">
+        <img src="assets/vintage-letter.jpg" alt="" class="itin-letter-bg" aria-hidden="true" />
+
+        <div class="burgundy-card itin-card">
+          <h2 class="itin-title">Rangkaian Acara</h2>
+
+          <div class="itin-list">
+            <span class="itin-stem" aria-hidden="true"></span>
+            <div class="itin-row">
+              <div class="itin-side left">
+                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 24 V13 A9 9 0 0 1 23 13 V24"/><path d="M10 24 V16 A4 4 0 0 1 18 16 V24"/></svg>
+              </div>
+              <span class="itin-dot"></span>
+              <div class="itin-side right">
+                <small>17.00 WIB</small>
+                <strong>Akad &amp; Pemberkatan</strong>
+              </div>
+            </div>
+
+            <div class="itin-row">
+              <div class="itin-side left text-r">
+                <small>18.15 WIB</small>
+                <strong>Ramah Tamah &amp; Foto</strong>
+              </div>
+              <span class="itin-dot"></span>
+              <div class="itin-side right">
+                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 6 H14 L13 14 C12.5 16 9.5 16 9 14 Z"/><line x1="11" y1="16" x2="11" y2="24"/><path d="M16 7 H22 L21 14 C20.5 16 17.5 16 17 14 Z"/><line x1="19" y1="16" x2="19" y2="24"/></svg>
+              </div>
+            </div>
+
+            <div class="itin-row">
+              <div class="itin-side left">
+                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="14" cy="14" r="7"/><circle cx="14" cy="14" r="4" opacity="0.65"/><line x1="4" y1="8" x2="4" y2="20"/><line x1="24" y1="8" x2="24" y2="20"/></svg>
+              </div>
+              <span class="itin-dot"></span>
+              <div class="itin-side right">
+                <small>19.30 WIB</small>
+                <strong>Jamuan Malam</strong>
+              </div>
+            </div>
+
+            <div class="itin-row">
+              <div class="itin-side left text-r">
+                <small>21.00 WIB</small>
+                <strong>The First Dance</strong>
+              </div>
+              <span class="itin-dot"></span>
+              <div class="itin-side right">
+                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M14 5 V23"/><path d="M8 10 L14 14 L20 10"/><path d="M6 16 L14 12 L22 16"/></svg>
+              </div>
+            </div>
+
+            <div class="itin-row">
+              <div class="itin-side left">
+                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M7 13 H19 V18 C19 21 16 23 13 23 C10 23 7 21 7 18 Z"/><path d="M19 14 H22 C23 14 23 18 19 18"/><line x1="11" y1="7" x2="11" y2="10"/><line x1="15" y1="6" x2="15" y2="10"/></svg>
+              </div>
+              <span class="itin-dot"></span>
+              <div class="itin-side right">
+                <small>22.00 WIB</small>
+                <strong>Kopi &amp; Penutup</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. COUNTDOWN DIRECTLY ON TOILE -->
+      <section class="sec-countdown reveal reveal-zoom">
+        <img src="assets/bronze-wax-seal.png" alt="" class="wax-deco w-right" aria-hidden="true" />
+        <img src="assets/champagne-toast.jpg?v=3" alt="Dua gelas champagne berhias pita burgundy" class="toast-spot" />
+        <p class="cd-kicker">MENUJU HARI BAHAGIA</p>
+        <div class="cd-grid" aria-label="Hitung mundur menuju pernikahan">
+          <div><strong id="cdDays">00</strong><span>HARI</span></div>
+          <i>:</i>
+          <div><strong id="cdHours">00</strong><span>JAM</span></div>
+          <i>:</i>
+          <div><strong id="cdMins">00</strong><span>MENIT</span></div>
+          <i>:</i>
+          <div><strong id="cdSecs">00</strong><span>DETIK</span></div>
+        </div>
+      </section>
+
+      <!-- 8. DRESS CODE (BURGUNDY CARD + OLIVE TASSEL + TORN NOTE) -->
+      <section class="sec-dress reveal reveal-left">
+        <div class="burgundy-card dress-card">
+          <h3>Formal Elegan</h3>
+          <p>Kami menyarankan busana bernuansa burgundy, krem gading, cokelat tua, atau hijau zaitun lembut.</p>
+          <button type="button" class="btn-light-outline" id="openPaletteBtn">Lihat Palet Warna</button>
+        </div>
+
+        <img src="assets/anthurium-leaf.png" alt="" class="anthurium-deco a-dress" aria-hidden="true" />
+
+        <div class="dress-bottom-row">
+          <div class="olive-tassel-tag tag-dress">
+            <span>Panduan<br />Busana</span>
+            <i class="tassel-tail" aria-hidden="true"></i>
+          </div>
+          <div class="torn-card dress-note">
+            <p>Untuk kenyamanan bersama di suasana taman senja, disarankan menggunakan bahan kain yang ringan &amp; nyaman.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. GIFT / TRANSFERENCIA -->
+      <section class="sec-gift reveal">
+        <div class="burgundy-card gift-card">
+          <span class="gift-icon" aria-hidden="true">🎁</span>
+          <p>Kehadiran dan doa restu Anda adalah hadiah terindah. Namun bila ingin berbagi tanda kasih, kami menyediakan opsi amplop digital:</p>
+        </div>
+
+        <div class="gift-overlap">
+          <div class="olive-tassel-tag tag-gift">
+            <span>Tanda<br />Kasih</span>
+            <i class="tassel-tail" aria-hidden="true"></i>
+          </div>
+          <div class="torn-card bank-card">
+            <img src="assets/gold-wax-seal.png" alt="" class="bank-seal" aria-hidden="true" />
+            <h4>TRANSFER BANK</h4>
+            <p><strong>BANK BCA</strong><br />a.n. Lucia Maharani<br /><span id="acctNum">8840 1234 5678</span></p>
+            <button type="button" class="btn-wine-outline sm" id="copyAcctBtn">Salin Nomor</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. CLOSING QUOTE -->
+      <section class="sec-quote reveal">
+        <div class="burgundy-card quote-card">
+          <p>“Hidup takkan seindah ini tanpa keluarga yang kami sebut sahabat, dan sahabat yang kini menjadi keluarga.”</p>
+        </div>
+        <img src="assets/bronze-wax-seal.png" alt="" class="wax-deco w-quote" aria-hidden="true" />
+      </section>
+
+      <!-- 11. RSVP ARCHED BURGUNDY ENVELOPE -->
+      <section class="sec-rsvp reveal" id="rsvp">
+        <div class="rsvp-arch-envelope">
+          <div class="arch-painting small">
+            <img src="assets/envelope-painting.jpg" alt="" aria-hidden="true" />
+          </div>
+          <div class="torn-card rsvp-inner-card">
+            <h3>KONFIRMASI KEHADIRAN</h3>
+            <p class="rsvp-guest-line" id="rsvpGuestLine">Halo, <strong>Bapak/Ibu/Saudara/i</strong></p>
+            <p>Mohon konfirmasikan kehadiran Anda sebelum tanggal 20 Juli 2026.</p>
+            <div class="confirmed-pill" id="confirmedPill" hidden></div>
+            <button type="button" class="btn-wine-outline" id="openRsvpBtn">Konfirmasi di Sini</button>
+          </div>
+          <div class="arch-burgundy-pocket small"></div>
+          <img src="assets/gold-wax-seal.png" alt="" class="arch-seal small" aria-hidden="true" />
+        </div>
+
+        <div class="wishes-wrap">
+          <p class="wishes-title">Ucapan &amp; Doa (<span id="wishCount">0</span>)</p>
+          <div class="wishes-list" id="wishesList"></div>
+        </div>
+      </section>
+
+      <!-- 12. FOOTER NOTE -->
+      <footer class="sec-footer reveal">
+        <div class="torn-card footer-card">
+          <img src="assets/burgundy-rose-corner.jpg?v=3" alt="" class="footer-rose-sprig" aria-hidden="true" />
+          <p class="footer-script">Terima Kasih</p>
+          <p class="footer-sub">KAMI NANTIKAN KEHADIRAN ANDA</p>
+          <p class="footer-script sm" data-bind="coupleNames">Lucia &amp; Daniel</p>
+        </div>
+        <img src="assets/anthurium-leaf.png" alt="" class="anthurium-deco a-foot" aria-hidden="true" />
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Palette Modal -->
+  <div class="modal-overlay" id="paletteModal" hidden role="dialog" aria-modal="true" aria-label="Palet Warna Busana">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close="paletteModal" aria-label="Tutup">&times;</button>
+      <h3>Palet Warna Busana</h3>
+      <div class="palette-dots">
+        <span style="background:#4b1922" title="Burgundy"></span>
+        <span style="background:#2e0f15" title="Deep Wine"></span>
+        <span style="background:#6d7252" title="Olive Sage"></span>
+        <span style="background:#c5a468" title="Antique Gold"></span>
+        <span style="background:#f4efe6" title="Warm Cream"></span>
+      </div>
+      <p class="modal-note">Burgundy · Deep Wine · Olive Sage · Antique Gold · Cream</p>
+    </div>
+  </div>
+
+  <!-- RSVP Modal -->
+  <div class="modal-overlay" id="rsvpModal" hidden role="dialog" aria-modal="true" aria-label="Konfirmasi Kehadiran">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close="rsvpModal" aria-label="Tutup">&times;</button>
+      <h3>Konfirmasi Kehadiran</h3>
+      <form id="rsvpForm">
+        <label class="field">
+          <span>Nama Lengkap</span>
+          <input type="text" id="rsvpName" required maxlength="60" placeholder="Contoh: Nadia Larasati" />
+        </label>
+        <label class="field">
+          <span>Kehadiran</span>
+          <select id="rsvpStatus">
+            <option value="Hadir">Ya, saya akan hadir</option>
+            <option value="Berhalangan">Mohon maaf, berhalangan</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Jumlah Tamu</span>
+          <select id="rsvpCount">
+            <option value="1">1 Orang</option>
+            <option value="2" selected>2 Orang</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Doa &amp; Ucapan</span>
+          <textarea id="rsvpWish" rows="3" required maxlength="260" placeholder="Tuliskan doa terbaik Anda..."></textarea>
+        </label>
+        <button type="submit" class="btn-wine full">Kirim Konfirmasi</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Floating quick-music badge -->
+  <button type="button" class="wine-music-fab" id="musicFabBtn" aria-label="Putar atau jeda musik">♪</button>
+
+  <script src="script.js?v=5"></script>
+</body>
+</html>

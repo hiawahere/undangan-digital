@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 740" width="600" height="740">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c9d7df"/>
+      <stop offset="45%" stop-color="#e7e3dc"/>
+      <stop offset="100%" stop-color="#b9c3ab"/>
+    </linearGradient>
+    <radialGradient id="cloud" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#fffdf8" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#fffdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rosePink" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#f7dce0"/>
+      <stop offset="65%" stop-color="#e4a9b3"/>
+      <stop offset="100%" stop-color="#c98290"/>
+    </radialGradient>
+    <radialGradient id="roseBlue" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#d9e5f0"/>
+      <stop offset="65%" stop-color="#9cb7cc"/>
+      <stop offset="100%" stop-color="#7693aa"/>
+    </radialGradient>
+    <radialGradient id="roseCream" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#fffdf6"/>
+      <stop offset="70%" stop-color="#ebe1cf"/>
+      <stop offset="100%" stop-color="#cfbe9f"/>
+    </radialGradient>
+    <radialGradient id="roseLav" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#e6dfee"/>
+      <stop offset="65%" stop-color="#b8a8ca"/>
+      <stop offset="100%" stop-color="#9282a6"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="740" fill="url(#sky)"/>
+  <ellipse cx="300" cy="240" rx="280" ry="180" fill="url(#cloud)"/>
+
+  <!-- Distant cypress & garden foliage -->
+  <g fill="#7d8c6e" opacity="0.65">
+    <ellipse cx="55" cy="240" rx="58" ry="145"/>
+    <ellipse cx="545" cy="230" rx="64" ry="155"/>
+    <ellipse cx="115" cy="360" rx="95" ry="110"/>
+    <ellipse cx="485" cy="350" rx="105" ry="120"/>
+    <ellipse cx="300" cy="610" rx="340" ry="190" fill="#6b7a5c"/>
+  </g>
+
+  <!-- Soft eucalyptus leaves around corners & bottom -->
+  <g fill="#8f9e7f" opacity="0.82">
+    <ellipse cx="30" cy="500" rx="36" ry="16" transform="rotate(-32 30 500)"/>
+    <ellipse cx="565" cy="505" rx="38" ry="16" transform="rotate(28 565 505)"/>
+    <ellipse cx="140" cy="560" rx="32" ry="14" transform="rotate(-18 140 560)"/>
+    <ellipse cx="460" cy="555" rx="34" ry="14" transform="rotate(22 460 555)"/>
+    <ellipse cx="260" cy="600" rx="36" ry="15" transform="rotate(-8 260 600)"/>
+    <ellipse cx="345" cy="595" rx="36" ry="15" transform="rotate(14 345 595)"/>
+    <ellipse cx="75" cy="145" rx="28" ry="11" transform="rotate(38 75 145)"/>
+    <ellipse cx="525" cy="135" rx="30" ry="12" transform="rotate(-36 525 135)"/>
+  </g>
+
+  <!-- Lush pastel hydrangeas & garden roses across bottom -->
+  <g opacity="0.95">
+    <circle cx="70" cy="610" r="68" fill="url(#roseBlue)"/>
+    <circle cx="165" cy="645" r="74" fill="url(#rosePink)"/>
+    <circle cx="290" cy="665" r="78" fill="url(#roseCream)"/>
+    <circle cx="420" cy="640" r="74" fill="url(#rosePink)"/>
+    <circle cx="530" cy="605" r="72" fill="url(#roseLav)"/>
+
+    <circle cx="40" cy="685" r="56" fill="url(#rosePink)"/>
+    <circle cx="230" cy="695" r="58" fill="url(#roseLav)"/>
+    <circle cx="365" cy="700" r="62" fill="url(#roseBlue)"/>
+    <circle cx="520" cy="690" r="64" fill="url(#roseCream)"/>
+
+    <!-- Smaller rose buds & accent petals -->
+    <circle cx="122" cy="585" r="32" fill="url(#roseCream)"/>
+    <circle cx="468" cy="575" r="34" fill="url(#roseCream)"/>
+    <circle cx="205" cy="595" r="26" fill="url(#rosePink)"/>
+    <circle cx="395" cy="592" r="28" fill="url(#roseBlue)"/>
+    <circle cx="305" cy="602" r="30" fill="url(#rosePink)"/>
+  </g>
+
+  <!-- Delicate top floral garlands -->
+  <g opacity="0.88">
+    <circle cx="25" cy="48" r="42" fill="url(#roseLav)"/>
+    <circle cx="88" cy="24" r="30" fill="url(#rosePink)"/>
+    <circle cx="575" cy="42" r="44" fill="url(#roseBlue)"/>
+    <circle cx="508" cy="22" r="28" fill="url(#roseCream)"/>
+  </g>
+</svg>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Alya &amp; Radit — Sage Garden</title>
+  <meta name="description" content="Undangan pernikahan digital bergaya taman Eropa klasik dengan renda vintage, palet sage lembut, dan ilustrasi romantis." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body class="gate-locked">
+
+  <!-- Opening Garden Lace Cover Overlay -->
+  <div class="garden-gate" id="gardenGate" role="dialog" aria-label="Pembuka Undangan Sage Garden">
+    <div class="gate-panel gate-left" aria-hidden="true"></div>
+    <div class="gate-panel gate-right" aria-hidden="true"></div>
+    <div class="gate-center">
+      <p class="gate-kicker">UNDANGAN PERNIKAHAN</p>
+      <h2 class="gate-names" data-bind="coupleNames">Alya &amp; Radit</h2>
+      <p class="gate-date" data-bind="datePipe">29 | 08 | 2026</p>
+      <p class="gate-guest" id="gateGuest">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+      <button type="button" class="sage-btn gate-open-btn" id="openGateBtn">Buka Undangan</button>
+    </div>
+  </div>
+
+  <!-- Reading progress hairline -->
+  <div class="sage-progress" id="sageProgress" aria-hidden="true"></div>
+
+  <!-- Floating Back & Music Controls -->
+  <a href="../../index.html" class="float-pill back-pill" aria-label="Kembali ke katalog">← Katalog</a>
+  <button type="button" class="float-pill music-btn is-paused" id="musicBtn" aria-label="Putar atau jeda musik">
+    <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+    </svg>
+    <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+      <line x1="2" y1="2" x2="22" y2="22" />
+    </svg>
+  </button>
+
+  <div class="page-backdrop">
+    <main class="invitation-sheet">
+
+      <!-- =====================================================
+           1. HERO: REAL PASTEL GARDEN & SCALLOPED LACE DOILY
+           ===================================================== -->
+      <section class="hero-garden">
+        <img src="assets/hero-garden.jpg?v=3" alt="Taman bunga pastel dan bingkai renda oval" class="hero-bg hero-ken" />
+        <div class="garden-petals" aria-hidden="true">
+          <span class="g-petal gp1"></span>
+          <span class="g-petal gp2"></span>
+          <span class="g-petal gp3"></span>
+          <span class="g-petal gp4"></span>
+          <span class="g-petal gp5"></span>
+          <span class="g-petal gp6"></span>
+        </div>
+        <div class="doily-oval-overlay">
+          <p class="hero-kicker craft-el" style="--cd: 420ms;">UNDANGAN PERNIKAHAN</p>
+          <h1 class="hero-names">
+            <span class="craft-el" style="--cd: 640ms;" data-bind="bride">Alya</span>
+            <span class="hero-amp craft-el" style="--cd: 860ms;">&amp;</span>
+            <span class="craft-el" style="--cd: 1020ms;" data-bind="groom">Radit</span>
+          </h1>
+          <p class="hero-date craft-el" style="--cd: 1260ms;" data-bind="datePipe">29 | 08 | 2026</p>
+          <p class="hero-guest craft-el" style="--cd: 1460ms;" id="guestGreeting">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           2. OPENING LETTER & SILHOUETTE CAMEO
+           ===================================================== -->
+      <section class="section-cream reveal">
+        <div class="cameo-divider" aria-hidden="true">
+          <svg viewBox="0 0 220 56" fill="none">
+            <path d="M10 34 C45 34, 62 20, 82 28" stroke="#9c8c69" stroke-width="1" />
+            <path d="M210 34 C175 34, 158 20, 138 28" stroke="#9c8c69" stroke-width="1" />
+            <circle cx="110" cy="28" r="22" fill="#efe9dc" stroke="#9c8c69" stroke-width="1" />
+            <!-- Subtle couple silhouette cameo -->
+            <circle cx="103" cy="21" r="5" fill="#7d7c5c" />
+            <path d="M96 42 C96 31, 100 28, 103 28 C106 28, 109 32, 110 42 Z" fill="#7d7c5c" />
+            <circle cx="117" cy="22" r="4.5" fill="#7d7c5c" />
+            <path d="M111 42 C112 32, 115 29, 118 29 C121 29, 124 33, 125 42 Z" fill="#7d7c5c" />
+          </svg>
+        </div>
+
+        <h2 class="script-title">Keluarga &amp; Sahabat Tercinta</h2>
+        <p class="body-serif">
+          Setiap kisah yang indah selalu dimulai dari sebuah bab baru.<br />
+          Bagi kami, bab itu bernama <em>“Keluarga”</em>.
+        </p>
+        <p class="body-serif">
+          Dengan penuh rasa syukur dan kebahagiaan, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menjadi saksi dan bagian dari awal perjalanan baru kami.
+        </p>
+
+        <div class="couple-mini">
+          <div>
+            <strong data-bind="brideFull">Alya Putri Maharani</strong>
+            <small data-bind="brideParents">Putri pertama dari Bpk. Hendra Wijaya &amp; Ibu Ratna Dewi</small>
+          </div>
+          <span class="mini-amp">&amp;</span>
+          <div>
+            <strong data-bind="groomFull">Raditya Pratama</strong>
+            <small data-bind="groomParents">Putra kedua dari Bpk. Budi Santoso &amp; Ibu Sari Kusuma</small>
+          </div>
+        </div>
+
+        <div class="ornament-line" aria-hidden="true">
+          <span></span><i>✦</i><span></span>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           3. MONTHLY CALENDAR STRIP WITH HEART MARK
+           ===================================================== -->
+      <section class="section-cream calendar-section reveal">
+        <h2 class="script-title sm">Agustus Kami</h2>
+        <div class="cal-grid" aria-label="Kalender Agustus 2026">
+          <span class="cal-day">Sen</span>
+          <span class="cal-day">Sel</span>
+          <span class="cal-day">Rab</span>
+          <span class="cal-day">Kam</span>
+          <span class="cal-day">Jum</span>
+          <span class="cal-day">Sab</span>
+          <span class="cal-day">Min</span>
+
+          <span class="cal-num">24</span>
+          <span class="cal-num">25</span>
+          <span class="cal-num">26</span>
+          <span class="cal-num">27</span>
+          <span class="cal-num">28</span>
+          <span class="cal-num is-heart">
+            <svg viewBox="0 0 40 38" aria-hidden="true">
+              <path d="M20 34 C10 26 3 19 3 11.5 C3 6.5 7 3 11.8 3 C15 3 18 4.8 20 8 C22 4.8 25 3 28.2 3 C33 3 37 6.5 37 11.5 C37 19 30 26 20 34 Z" fill="#d97b84" opacity="0.82"/>
+            </svg>
+            <b data-bind="dayNumber">29</b>
+          </span>
+          <span class="cal-num">30</span>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           4. REAL ROUND LACE DOILY COUNTDOWN
+           ===================================================== -->
+      <section class="countdown-garden reveal">
+        <div class="doily-photo-wrap">
+          <img src="assets/round-doily.jpg?v=3" alt="Bingkai renda taman zaitun" class="doily-photo-img" />
+          <div class="doily-circle-content">
+            <p class="cd-script">Kami mengucap janji<br />dalam…</p>
+            <div class="cd-row" aria-label="Hitung mundur menuju pernikahan">
+              <div><strong id="cdDays">00</strong><span>hari</span></div>
+              <i>:</i>
+              <div><strong id="cdHours">00</strong><span>jam</span></div>
+              <i>:</i>
+              <div><strong id="cdMins">00</strong><span>menit</span></div>
+              <i>:</i>
+              <div><strong id="cdSecs">00</strong><span>detik</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           5. SUSUNAN ACARA (PROGRAM HARI BAHAGIA)
+           ===================================================== -->
+      <section class="section-cream program-section reveal">
+        <div class="chandelier-icon" aria-hidden="true">
+          <svg viewBox="0 0 120 74" fill="none" stroke="#9c8c69" stroke-width="1.2">
+            <line x1="60" y1="0" x2="60" y2="20" />
+            <path d="M60 20 C42 26, 28 36, 20 44" />
+            <path d="M60 20 C78 26, 92 36, 100 44" />
+            <path d="M60 20 C48 34, 42 42, 38 48" />
+            <path d="M60 20 C72 34, 78 42, 82 48" />
+            <path d="M20 44 C30 60, 90 60, 100 44" opacity="0.55" />
+            <path d="M60 54 L60 66" />
+            <circle cx="60" cy="68" r="2.5" />
+            <!-- Candle flames -->
+            <line x1="20" y1="36" x2="20" y2="44" />
+            <line x1="38" y1="40" x2="38" y2="48" />
+            <line x1="60" y1="36" x2="60" y2="46" />
+            <line x1="82" y1="40" x2="82" y2="48" />
+            <line x1="100" y1="36" x2="100" y2="44" />
+          </svg>
+        </div>
+
+        <h2 class="script-title">Susunan Acara</h2>
+
+        <div class="program-list">
+          <div class="prog-item">
+            <div class="prog-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" stroke="#7d7c5c" stroke-width="1.3">
+                <path d="M12 8 H20 L19 18 C18.5 21 13.5 21 13 18 Z" />
+                <line x1="16" y1="20" x2="16" y2="32" />
+                <line x1="11" y1="32" x2="21" y2="32" />
+                <path d="M23 11 H31 L30 20 C29.5 23 24.5 23 24 20 Z" />
+                <line x1="27" y1="22" x2="27" y2="32" />
+                <line x1="23" y1="32" x2="31" y2="32" />
+              </svg>
+            </div>
+            <div class="prog-body">
+              <div class="prog-head">
+                <span class="prog-script">Penyambutan Tamu</span>
+                <strong class="prog-time">16.00</strong>
+              </div>
+              <p>Jam pertama kami dedikasikan untuk sapa hangat, senyum ceria, dan ramah tamah bersama keluarga &amp; sahabat.</p>
+            </div>
+          </div>
+
+          <div class="prog-item">
+            <div class="prog-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" stroke="#7d7c5c" stroke-width="1.3">
+                <circle cx="16" cy="22" r="8" />
+                <circle cx="25" cy="22" r="8" />
+                <path d="M22 10 L25 6 L28 10 L25 13 Z" />
+              </svg>
+            </div>
+            <div class="prog-body">
+              <div class="prog-head">
+                <span class="prog-script">Akad &amp; Pemberkatan</span>
+                <strong class="prog-time">17.00</strong>
+              </div>
+              <p>Saat kami mengucap janji suci dan bertukar cincin dikelilingi orang-orang tersayang.</p>
+            </div>
+          </div>
+
+          <div class="prog-item">
+            <div class="prog-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" stroke="#7d7c5c" stroke-width="1.3">
+                <circle cx="20" cy="21" r="10" />
+                <circle cx="20" cy="21" r="6" opacity="0.6" />
+                <line x1="6" y1="12" x2="6" y2="30" />
+                <line x1="34" y1="12" x2="34" y2="30" />
+              </svg>
+            </div>
+            <div class="prog-body">
+              <div class="prog-head">
+                <span class="prog-script">Jamuan Malam</span>
+                <strong class="prog-time">18.30</strong>
+              </div>
+              <p>Hidangan hangat, percakapan penuh tawa, dan alunan musik lembut di bawah cahaya taman senja.</p>
+            </div>
+          </div>
+
+          <div class="prog-item">
+            <div class="prog-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" stroke="#7d7c5c" stroke-width="1.3">
+                <rect x="11" y="18" width="4" height="14" rx="1" />
+                <rect x="18" y="12" width="4" height="20" rx="1" />
+                <rect x="25" y="16" width="4" height="16" rx="1" />
+                <path d="M13 13 C14 15, 13 17, 13 17 C13 17, 12 15, 13 13 Z" />
+                <path d="M20 7 C21 9, 20 11, 20 11 C20 11, 19 9, 20 7 Z" />
+                <path d="M27 11 C28 13, 27 15, 27 15 C27 15, 26 13, 27 11 Z" />
+              </svg>
+            </div>
+            <div class="prog-body">
+              <div class="prog-head">
+                <span class="prog-script">Penutup Malam</span>
+                <strong class="prog-time">22.00</strong>
+              </div>
+              <p>Penutup hangat dengan lilin berkedip, tarian terakhir, dan kenangan yang kami simpan selamanya.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           6. LOKASI & PAVILION BANNER
+           ===================================================== -->
+      <section class="section-cream location-section reveal">
+        <h2 class="script-title">Lokasi</h2>
+        <p class="body-serif">
+          <strong data-bind="venueName">Taman Glasshouse Villa Senja</strong><br />
+          <span data-bind="venueAddress">Jl. Raya Puncak Km. 12, Bogor, Jawa Barat</span>
+        </p>
+        <a href="https://maps.google.com/?q=Puncak+Bogor" target="_blank" rel="noopener noreferrer" class="sage-btn" id="mapsLink">
+          Lihat Rute Peta
+        </a>
+      </section>
+
+      <div class="pavilion-banner">
+        <img src="assets/pavilion-lake.jpg?v=3" alt="Paviliun kaca taman malam di tepi danau" />
+      </div>
+
+      <!-- =====================================================
+           7. OLIVE SAGE SECTION: DOA, HADIAH & BUNGA
+           ===================================================== -->
+      <section class="section-olive reveal">
+        <svg class="olive-doodle doodle-env" viewBox="0 0 64 48" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" aria-hidden="true">
+          <rect x="4" y="8" width="56" height="34" rx="2" />
+          <path d="M4 10 L32 28 L60 10" />
+        </svg>
+
+        <h2 class="script-title light">Harapan &amp; Doa</h2>
+
+        <h3 class="script-sub light">Tanda Kasih</h3>
+        <p class="body-serif light">
+          Kehadiran dan doa restu Anda adalah hadiah terindah bagi kami. Namun apabila ingin berbagi tanda kasih, kami sangat menghargainya dalam bentuk amplop digital untuk mewujudkan rencana masa depan kami.
+        </p>
+        <button type="button" class="outline-light-btn" id="openGiftBtn">Lihat Rekening</button>
+
+        <h3 class="script-sub light spaced">Bunga</h3>
+        <p class="body-serif light">
+          Bunga selalu indah untuk dikenang. Bila berkenan, buket kecil bernuansa pastel putih atau sage akan menjadi pelengkap yang begitu hangat di hari bahagia kami.
+        </p>
+      </section>
+
+      <!-- =====================================================
+           8. DRESS CODE & PALET WARNA
+           ===================================================== -->
+      <section class="section-cream dress-section reveal">
+        <h2 class="script-title">Dress Code</h2>
+        <p class="body-serif">
+          Kami merancang perayaan dalam nuansa hidup, cahaya, dan harmoni. Busana Anda akan menjadi bagian indah dari suasana hari itu.
+        </p>
+        <p class="body-serif">
+          Untuk <strong>Wanita</strong>: gaun malam atau koktail bernuansa pastel lembut.<br />
+          Untuk <strong>Pria</strong>: setelan jas, kemeja, atau celana bahan bernuansa netral hangat sesuai palet berikut.
+        </p>
+
+        <div class="swatch-group" aria-label="Palet warna busana">
+          <div class="swatch-row">
+            <span style="background:#232425" title="Charcoal"></span>
+            <span style="background:#8f6240" title="Mocha"></span>
+            <span style="background:#b99d79" title="Warm Sand"></span>
+            <span style="background:#dfd5c3" title="Cream Linen"></span>
+            <span style="background:#ebe7df" title="Ivory"></span>
+          </div>
+          <div class="swatch-row">
+            <span style="background:#b86b82" title="Dusty Rose"></span>
+            <span style="background:#e3b1ba" title="Soft Blush"></span>
+            <span style="background:#83a4bd" title="Dusty Blue"></span>
+            <span style="background:#c4d8e5" title="Powder Blue"></span>
+            <span style="background:#f4df8d" title="Butter Pastel"></span>
+          </div>
+        </div>
+
+        <div class="dress-illustration">
+          <img src="assets/dresscode-couples.jpg?v=5" alt="Ilustrasi pasangan mengenakan busana pastel dan klasik" />
+        </div>
+
+        <button type="button" class="sage-btn" id="openInspireBtn">Inspirasi Palet</button>
+      </section>
+
+      <!-- =====================================================
+           9. PENYELENGGARA / CONTACT
+           ===================================================== -->
+      <section class="section-cream contact-section reveal">
+        <h2 class="script-title sm">Penghubung</h2>
+        <p class="body-serif">
+          Apabila terdapat pertanyaan seputar acara atau rute lokasi, silakan hubungi koordinator acara kami:
+        </p>
+        <p class="contact-name">Atelier Event Organizer · Maya</p>
+        <div class="contact-icons">
+          <a href="tel:+6281234567890" aria-label="Telepon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+          <a href="mailto:halo@atelierevent.id" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           10. GALERI FOTO PREWEDDING (MUDAH DIGANTI DI assets/)
+           Ganti file prewed-1.jpg, prewed-2.jpg, prewed-3.jpg
+           atau ubah daftar PREWED_PHOTOS di script.js
+           ===================================================== -->
+      <section class="section-cream gallery-section reveal" id="galeri">
+        <h2 class="script-title">Galeri Momen</h2>
+        <p class="body-serif">
+          Potret singkat dari perjalanan cinta kami menuju hari bahagia.
+        </p>
+
+        <div class="prewed-grid">
+          <figure class="prewed-card is-tall" data-caption="Langkah pertama menuju babak baru.">
+            <img src="assets/prewed-1.jpg?v=3" alt="Foto prewedding di jalan taman klasik" loading="lazy" />
+          </figure>
+          <figure class="prewed-card is-tall" data-caption="Di bawah naungan bunga &amp; cahaya senja.">
+            <img src="assets/prewed-2.jpg?v=3" alt="Foto prewedding di bawah pergola bunga" loading="lazy" />
+          </figure>
+          <figure class="prewed-card is-wide" data-caption="Menanti hari bahagia dalam balutan kasih.">
+            <img src="assets/prewed-3.jpg?v=3" alt="Foto prewedding Alya dan Radit" loading="lazy" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           11. REAL HEART LACE DOILY QUOTE WITH DOVES
+           ===================================================== -->
+      <section class="section-cream heart-quote-section reveal">
+        <div class="heart-doily-wrap">
+          <img src="assets/heart-doves.jpg?v=6" alt="Bingkai hati renda dengan sepasang merpati putih" class="heart-doily-img" />
+          <p class="heart-quote-text">
+            Mustahil membayangkan hari ini tanpa orang-orang yang senyum, doa, dan pelukannya membuat setiap momen begitu tak terlupakan.
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           11. RSVP & UCAPAN
+           ===================================================== -->
+      <section class="section-cream rsvp-section reveal" id="rsvp">
+        <h2 class="script-title">Konfirmasi</h2>
+        <p class="body-serif">
+          Agar kami dapat mempersiapkan acara dengan baik dan menjamin kenyamanan seluruh tamu, mohon isi konfirmasi kehadiran sebelum <strong>1 Agustus 2026</strong>.
+        </p>
+
+        <div class="confirmed-badge" id="confirmedBadge" hidden></div>
+
+        <button type="button" class="sage-btn" id="openRsvpBtn">Isi Formulir RSVP</button>
+
+        <div class="wishes-box">
+          <p class="wishes-head">Doa &amp; Ucapan Tamu (<span id="wishCount">0</span>)</p>
+          <div class="wishes-list" id="wishesList"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <p class="footer-script" data-bind="coupleNames">Alya &amp; Radit</p>
+          <p class="footer-meta">29 . 08 . 2026 · SAGE GARDEN</p>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Gift Modal -->
+  <div class="modal-overlay" id="giftModal" hidden role="dialog" aria-modal="true" aria-label="Amplop Digital">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close="giftModal" aria-label="Tutup">&times;</button>
+      <h3 class="script-title sm">Tanda Kasih</h3>
+      <p class="modal-sub">Bank BCA · a.n. Alya Putri Maharani</p>
+      <div class="acct-box">
+        <strong id="acctNumber">8840 1234 5678</strong>
+        <button type="button" class="sage-btn sm-btn" id="copyAcctBtn">Salin Nomor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RSVP Modal -->
+  <div class="modal-overlay" id="rsvpModal" hidden role="dialog" aria-modal="true" aria-label="Formulir RSVP">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close="rsvpModal" aria-label="Tutup">&times;</button>
+      <h3 class="script-title sm">Formulir RSVP</h3>
+      <form id="rsvpForm">
+        <label class="field">
+          <span>Nama Lengkap</span>
+          <input type="text" id="rsvpName" required maxlength="60" placeholder="Contoh: Nadia Larasati" />
+        </label>
+        <label class="field">
+          <span>Kehadiran</span>
+          <select id="rsvpStatus">
+            <option value="Hadir">Hadir dengan senang hati</option>
+            <option value="Berhalangan">Mohon maaf, berhalangan</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Jumlah Tamu</span>
+          <select id="rsvpCount">
+            <option value="1">1 Orang</option>
+            <option value="2" selected>2 Orang</option>
+            <option value="3">3 Orang</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Doa &amp; Ucapan</span>
+          <textarea id="rsvpWish" rows="3" required maxlength="260" placeholder="Tuliskan doa terbaik Anda..."></textarea>
+        </label>
+        <button type="submit" class="sage-btn full">Kirim Konfirmasi</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Prewedding Lightbox Modal -->
+  <div class="modal-overlay lightbox-overlay" id="lightboxModal" hidden role="dialog" aria-modal="true" aria-label="Pratinjau Foto Prewedding">
+    <button type="button" class="lightbox-x" id="lightboxClose" aria-label="Tutup">&times;</button>
+    <figure class="lightbox-fig">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCap"></figcaption>
+    </figure>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=8"></script>
+</body>
+</html>

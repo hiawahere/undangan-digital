@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Alya &amp; Radit — Ivory Editorial</title>
+  <meta name="description" content="Undangan pernikahan digital bergaya majalah modern dengan tipografi serif tajam, ruang putih lega, dan galeri masonry." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+
+  <!-- Back to catalog pill -->
+  <a href="../../index.html" class="back-catalog-pill" aria-label="Kembali ke katalog template">← Katalog</a>
+
+  <!-- Floating audio toggle -->
+  <button type="button" class="music-float-btn is-paused" id="musicBtn" aria-label="Putar atau jeda musik">
+    <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+    </svg>
+    <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+      <line x1="2" y1="2" x2="22" y2="22" />
+    </svg>
+  </button>
+
+  <!-- Top reading progress hairline -->
+  <div class="reading-line" id="readingLine" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       OPENING MAGAZINE COVER OVERLAY
+       ========================================================= -->
+  <div class="cover-overlay" id="coverOverlay" role="dialog" aria-label="Sampul Majalah Undangan">
+    <div class="cover-frame">
+      <header class="cover-masthead">
+        <span>THE WEDDING ISSUE</span>
+        <span>VOL. I · <span data-bind="shortDate">14 . 02 . 2027</span></span>
+      </header>
+
+      <div class="cover-center">
+        <div class="cover-photo-wrap">
+          <img src="assets/editorial-arch.svg" alt="Arsitektur lengkung gading" class="cover-photo" />
+        </div>
+        <p class="cover-kicker">UNDANGAN PERNIKAHAN</p>
+        <h1 class="cover-title">
+          <span data-bind="bride">Alya</span>
+          <span class="cover-amp">&amp;</span>
+          <span data-bind="groom">Radit</span>
+        </h1>
+        <p class="cover-guest" id="openingGuest">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+      </div>
+
+      <footer class="cover-footer">
+        <button type="button" class="cover-open-btn" id="openCoverBtn">
+          <span>Buka Edisi</span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M4 10h12M11 5l5 5-5 5" />
+          </svg>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN EDITORIAL CONTENT
+       ========================================================= -->
+  <main class="editorial-page" id="editorialPage">
+
+    <!-- 01. Masthead & Hero -->
+    <section class="ed-section ed-hero">
+      <div class="ed-topbar">
+        <span>NO. 01 / PROLOG</span>
+        <span data-bind="monthYearUpper">FEBRUARI 2027</span>
+      </div>
+
+      <div class="ed-hero-body reveal">
+        <p class="ed-kicker">PERAYAAN CINTA</p>
+        <h2 class="ed-display">
+          <span data-bind="bride">Alya</span>
+          <em>&amp;</em>
+          <span data-bind="groom">Radit</span>
+        </h2>
+        <p class="ed-subtitle" data-bind="fullDateLabel">Minggu, 14 Februari 2027 · Jakarta Selatan</p>
+
+        <blockquote class="ed-quote">
+          “Di antara jeda waktu yang tenang, kami memilih untuk berjalan beriringan—merayakan
+          kesederhanaan, ketulusan, dan janji seumur hidup.”
+        </blockquote>
+      </div>
+
+      <div class="ed-hero-figure reveal">
+        <figure class="ed-figure">
+          <img src="assets/editorial-rings.jpg" alt="Cincin pernikahan di atas kertas linen gading" />
+          <figcaption>FIG. 01 — Janji yang terukir dalam kesederhanaan.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02. The Couple -->
+    <section class="ed-section ed-couple">
+      <div class="ed-section-head reveal">
+        <span class="ed-num">02</span>
+        <div>
+          <p class="ed-kicker">PROFIL MEMPELAI</p>
+          <h2 class="ed-heading">Dua Kisah, Satu Babak Baru</h2>
+        </div>
+      </div>
+
+      <div class="couple-spread">
+        <article class="couple-col reveal">
+          <span class="couple-label">MEMPELAI WANITA</span>
+          <h3 class="couple-name" data-bind="brideFull">Alya Putri Maharani</h3>
+          <p class="couple-parents">
+            Putri pertama dari<br />
+            Bapak Hendra Wijaya &amp; Ibu Ratna Dewi
+          </p>
+          <p class="couple-bio">
+            Arsitek interior yang mencintai cahaya pagi, buku seni klasik, dan kopi hitam tanpa gula.
+          </p>
+        </article>
+
+        <div class="couple-divider" aria-hidden="true">
+          <span>&amp;</span>
+        </div>
+
+        <article class="couple-col reveal">
+          <span class="couple-label">MEMPELAI PRIA</span>
+          <h3 class="couple-name" data-bind="groomFull">Raditya Pratama</h3>
+          <p class="couple-parents">
+            Putra kedua dari<br />
+            Bapak Budi Santoso &amp; Ibu Sari Kusuma
+          </p>
+          <p class="couple-bio">
+            Kurator fotografi yang gemar mengabadikan sudut kota tua dan melodi jazz di akhir pekan.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03. Event Details & Countdown -->
+    <section class="ed-section ed-events">
+      <div class="ed-section-head reveal">
+        <span class="ed-num">03</span>
+        <div>
+          <p class="ed-kicker">RANGKAIAN ACARA</p>
+          <h2 class="ed-heading">Simpan Tanggal Bahagia</h2>
+        </div>
+      </div>
+
+      <!-- Live Countdown -->
+      <div class="countdown-strip reveal" aria-label="Hitung mundur menuju acara">
+        <div class="cd-cell">
+          <strong id="cdDays">00</strong>
+          <span>Hari</span>
+        </div>
+        <div class="cd-cell">
+          <strong id="cdHours">00</strong>
+          <span>Jam</span>
+        </div>
+        <div class="cd-cell">
+          <strong id="cdMins">00</strong>
+          <span>Menit</span>
+        </div>
+        <div class="cd-cell">
+          <strong id="cdSecs">00</strong>
+          <span>Detik</span>
+        </div>
+      </div>
+
+      <div class="event-columns">
+        <div class="event-card reveal">
+          <span class="event-tag">BAGIAN I</span>
+          <h3>Akad Nikah</h3>
+          <p class="event-time" data-bind="ceremonyTime">08.00 – 10.00 WIB</p>
+          <p class="event-place">Glasshouse Pavilion</p>
+          <p class="event-note">Prosesi sakral dihadiri keluarga inti dan sahabat terdekat.</p>
+        </div>
+
+        <div class="event-card reveal">
+          <span class="event-tag">BAGIAN II</span>
+          <h3>Resepsi &amp; Jamuan</h3>
+          <p class="event-time" data-bind="receptionTime">11.00 – 14.00 WIB</p>
+          <p class="event-place">The Conservatory Hall</p>
+          <p class="event-note">Jamuan makan siang hangat bersama seluruh tamu undangan.</p>
+        </div>
+      </div>
+
+      <div class="venue-bar reveal">
+        <div>
+          <strong data-bind="venueName">Glasshouse Pavilion &amp; Conservatory</strong>
+          <p data-bind="venueAddress">Jl. Kemang Timur No. 42, Jakarta Selatan</p>
+        </div>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="ed-btn-outline" id="mapsLink">
+          Petunjuk Lokasi ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- 04. Masonry Gallery -->
+    <section class="ed-section ed-gallery">
+      <div class="ed-section-head reveal">
+        <span class="ed-num">04</span>
+        <div>
+          <p class="ed-kicker">GALERI MASONRY</p>
+          <h2 class="ed-heading">Potret &amp; Atmosfer</h2>
+        </div>
+      </div>
+
+      <div class="masonry-grid">
+        <figure class="masonry-item reveal" data-caption="FIG. 01 — Cincin pernikahan &amp; linen gading">
+          <img src="assets/editorial-rings.jpg" alt="Cincin pernikahan di atas linen gading" loading="lazy" />
+          <figcaption>FIG. 01 — Janji</figcaption>
+        </figure>
+
+        <figure class="masonry-item reveal" data-caption="FIG. 02 — Jamuan meja makan &amp; cahaya lilin">
+          <img src="assets/editorial-table.svg" alt="Meja jamuan editorial dengan menu dan lilin" loading="lazy" />
+          <figcaption>FIG. 02 — Perjamuan</figcaption>
+        </figure>
+
+        <figure class="masonry-item reveal" data-caption="FIG. 03 — Lengkung batu kapur di cahaya senja">
+          <img src="assets/editorial-arch.svg" alt="Lengkung arsitektur batu kapur" loading="lazy" />
+          <figcaption>FIG. 03 — Ruang &amp; Cahaya</figcaption>
+        </figure>
+      </div>
+
+      <!-- Dress Code Strip -->
+      <div class="dresscode-strip reveal">
+        <div class="dc-copy">
+          <span class="ed-kicker">PANDUAN BUSANA</span>
+          <h3>Warm Ivory &amp; Earth Neutrals</h3>
+          <p>Kami mengundang Anda mengenakan busana bernuansa gading, krem, taupe, atau arang lembut.</p>
+        </div>
+        <div class="dc-swatches" aria-label="Palet warna busana">
+          <span style="background:#faf8f4" title="Ivory"></span>
+          <span style="background:#d8d1c5" title="Warm Taupe"></span>
+          <span style="background:#8e8474" title="Stone"></span>
+          <span style="background:#2c2c2c" title="Charcoal"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. RSVP Cepat & Ucapan -->
+    <section class="ed-section ed-rsvp" id="rsvp">
+      <div class="ed-section-head reveal">
+        <span class="ed-num">05</span>
+        <div>
+          <p class="ed-kicker">KONFIRMASI KEHADIRAN</p>
+          <h2 class="ed-heading">RSVP Cepat &amp; Ucapan</h2>
+        </div>
+      </div>
+
+      <div class="rsvp-layout">
+        <form class="rsvp-form reveal" id="rsvpForm">
+          <div class="field">
+            <label for="rsvpName">Nama Lengkap</label>
+            <input type="text" id="rsvpName" name="name" placeholder="Contoh: Nadia Larasati" required maxlength="60" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="rsvpStatus">Kehadiran</label>
+              <select id="rsvpStatus" name="status">
+                <option value="Hadir">Hadir dengan senang hati</option>
+                <option value="Berhalangan">Mohon maaf, berhalangan</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rsvpCount">Jumlah Tamu</label>
+              <select id="rsvpCount" name="count">
+                <option value="1">1 Orang</option>
+                <option value="2" selected>2 Orang</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rsvpWish">Doa &amp; Ucapan</label>
+            <textarea id="rsvpWish" name="wish" rows="3" placeholder="Tuliskan doa atau pesan hangat untuk kedua mempelai..." required maxlength="280"></textarea>
+          </div>
+
+          <button type="submit" class="ed-btn-primary">Kirim Konfirmasi</button>
+        </form>
+
+        <div class="wishes-panel reveal">
+          <div class="wishes-head">
+            <span>UCAPAN TAMU</span>
+            <span id="wishCount">0 pesan</span>
+          </div>
+          <div class="wishes-list" id="wishesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Colophon Footer -->
+    <footer class="ed-footer">
+      <p class="footer-names" data-bind="coupleNames">Alya &amp; Radit</p>
+      <p class="footer-meta">14 . 02 . 2027 · IVORY EDITORIAL ISSUE</p>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Pratinjau Foto">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup pratinjau">×</button>
+    <figure class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="ed-toast" id="edToast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

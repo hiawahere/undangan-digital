@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Alya &amp; Radit — The Cinematic Wedding Invitation</title>
+  <meta name="description" content="Undangan pernikahan sinematik bergaya animasi ilustrasi cat air Prancis — berjalan otomatis layaknya film pendek romantis." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Floating Back to Catalog Pill -->
+  <a href="../../index.html" class="back-catalog-pill" aria-label="Kembali ke katalog template">← Katalog</a>
+
+  <!-- Dark Theater Ambient Backdrop -->
+  <div class="cinema-backdrop" aria-hidden="true"></div>
+
+  <!-- Main Full-Height Invitation Column (same width format as Template 1) -->
+  <div class="cinema-wrapper">
+    <main class="cinema-stage" id="cinemaStage" aria-label="Undangan Pernikahan Sinematik">
+
+      <!-- Vintage film grain, projector flicker & soft vignette overlay -->
+      <div class="vintage-film-overlay" aria-hidden="true"></div>
+      <div class="vintage-vignette" aria-hidden="true"></div>
+
+      <!-- Subtle floating projector dust specks -->
+      <div class="film-dust-layer" id="filmDustLayer" aria-hidden="true"></div>
+
+      <!-- Top-right quick controls -->
+      <div class="top-controls">
+        <button type="button" class="icon-chip" id="musicToggleBtn" aria-label="Putar atau matikan musik">
+          <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+          <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+            <line x1="2" y1="2" x2="22" y2="22" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- =====================================================
+           OPENING CURTAIN (STARTS FILM + MUSIC ON CLICK)
+           ===================================================== -->
+      <div class="curtain-overlay" id="curtainOverlay" role="dialog" aria-label="Pembuka Undangan Sinematik">
+        <canvas class="curtain-stars" id="curtainStars" aria-hidden="true"></canvas>
+        <div class="curtain-moon" aria-hidden="true"></div>
+        <div class="curtain-content">
+          <p class="curtain-kicker">A SHORT FILM OF LOVE</p>
+          <p class="curtain-script">The Cinematic</p>
+          <h1 class="curtain-title">WEDDING INVITATION</h1>
+          <p class="curtain-names" data-bind="coupleNames">Alya &amp; Radit</p>
+          <p class="curtain-guest" id="curtainGuest">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+          <button type="button" class="curtain-play-btn" id="startFilmBtn">
+            <span class="play-ring"></span>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="8,5 20,12 8,19" />
+            </svg>
+            <span>Buka &amp; Putar Undangan</span>
+          </button>
+          <p class="curtain-hint">Animasi berjalan otomatis • Dilengkapi musik latar</p>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           SCENE 1: MOONLIT CHÂTEAU & FIRST DANCE
+           ===================================================== -->
+      <section class="scene scene-night is-active" data-scene="0" aria-label="Pembuka: Kastil Malam">
+        <canvas class="sky-canvas" id="starsCanvas1" aria-hidden="true"></canvas>
+        <div class="moon-orb" aria-hidden="true"></div>
+        <div class="spotlight-beam beam-center" aria-hidden="true"></div>
+
+        <div class="scene-copy scene-copy-top">
+          <p class="sc-intro anim-fade-down">Introducing</p>
+          <p class="sc-script anim-fade-up delay-1">The Cinematic</p>
+          <h2 class="sc-serif-lg anim-fade-up delay-2">WEDDING<br />INVITATION</h2>
+          <p class="sc-couple-tag anim-fade-up delay-3" data-bind="coupleUpper">ALYA &amp; RADIT</p>
+        </div>
+
+        <!-- Hand-illustrated French Château Facade + Cypress Trees -->
+        <div class="chateau-layer ken-burns">
+          <svg class="chateau-svg" viewBox="0 0 400 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="facadeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#c9c4bc" />
+                <stop offset="55%" stop-color="#a8a298" />
+                <stop offset="100%" stop-color="#7c776e" />
+              </linearGradient>
+              <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6c6d75" />
+                <stop offset="100%" stop-color="#4e5059" />
+              </linearGradient>
+              <linearGradient id="cypressGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6d7c66" />
+                <stop offset="100%" stop-color="#3f4a3c" />
+              </linearGradient>
+            </defs>
+            <!-- Ground -->
+            <rect x="0" y="235" width="400" height="45" fill="#46433e" opacity="0.65" />
+            <!-- Left & Right turrets -->
+            <polygon points="18,120 42,60 66,120" fill="url(#roofGrad)" stroke="#2c2d30" stroke-width="1" />
+            <rect x="20" y="120" width="44" height="125" fill="url(#facadeGrad)" stroke="#2c2d30" stroke-width="1" />
+            <polygon points="334,120 358,60 382,120" fill="url(#roofGrad)" stroke="#2c2d30" stroke-width="1" />
+            <rect x="336" y="120" width="44" height="125" fill="url(#facadeGrad)" stroke="#2c2d30" stroke-width="1" />
+            <!-- Main roof -->
+            <polygon points="62,135 94,88 306,88 338,135" fill="url(#roofGrad)" stroke="#2c2d30" stroke-width="1" />
+            <!-- Main facade -->
+            <rect x="64" y="135" width="272" height="110" fill="url(#facadeGrad)" stroke="#2c2d30" stroke-width="1" />
+            <!-- Pediment center -->
+            <polygon points="134,135 200,98 266,135" fill="#cbc6be" stroke="#2c2d30" stroke-width="1" />
+            <polygon points="148,133 200,106 252,133" fill="none" stroke="#44423e" stroke-width="0.9" />
+            <!-- Columns -->
+            <g stroke="#3d3b38" stroke-width="1" fill="#d4cfc7">
+              <rect x="148" y="138" width="9" height="104" />
+              <rect x="178" y="138" width="9" height="104" />
+              <rect x="213" y="138" width="9" height="104" />
+              <rect x="243" y="138" width="9" height="104" />
+            </g>
+            <!-- Glowing warm windows -->
+            <g stroke="#2c2d30" stroke-width="1" fill="#dfd7c0">
+              <rect x="86" y="150" width="18" height="28" rx="2" />
+              <rect x="116" y="150" width="18" height="28" rx="2" />
+              <rect x="160" y="150" width="14" height="28" rx="2" />
+              <rect x="191" y="150" width="18" height="30" rx="2" fill="#efe6c8" />
+              <rect x="226" y="150" width="14" height="28" rx="2" />
+              <rect x="266" y="150" width="18" height="28" rx="2" />
+              <rect x="296" y="150" width="18" height="28" rx="2" />
+              <!-- Lower arched doors/windows -->
+              <path d="M86,240 V206 a9,9 0 0 1 18,0 V240 Z" />
+              <path d="M116,240 V206 a9,9 0 0 1 18,0 V240 Z" />
+              <path d="M188,240 V202 a12,12 0 0 1 24,0 V240 Z" fill="#f3ebd2" />
+              <path d="M266,240 V206 a9,9 0 0 1 18,0 V240 Z" />
+              <path d="M296,240 V206 a9,9 0 0 1 18,0 V240 Z" />
+              <!-- Turret windows -->
+              <rect x="34" y="150" width="14" height="26" rx="2" />
+              <rect x="352" y="150" width="14" height="26" rx="2" />
+            </g>
+            <!-- Swaying cypress trees -->
+            <g class="cypress-sway" stroke="#2c3329" stroke-width="1">
+              <path d="M40,260 C24,220 26,155 44,120 C58,155 60,220 46,260 Z" fill="url(#cypressGrad)" />
+              <path d="M98,262 C86,225 90,175 104,142 C116,175 120,225 108,262 Z" fill="url(#cypressGrad)" opacity="0.92" />
+              <path d="M300,262 C288,225 292,175 306,142 C318,175 322,225 310,262 Z" fill="url(#cypressGrad)" opacity="0.92" />
+              <path d="M358,260 C342,220 344,155 362,120 C376,155 378,220 364,260 Z" fill="url(#cypressGrad)" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Animated Slow-Dancing Couple (Foreground Ink & Watercolor) -->
+        <div class="dancing-couple-layer" aria-hidden="true">
+          <svg class="couple-svg couple-sway" viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft spotlight shadow behind couple -->
+            <ellipse cx="132" cy="186" rx="68" ry="12" fill="rgba(16,18,26,0.35)" />
+            <!-- Groom (right) -->
+            <g stroke="#2a2d36" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Suit body -->
+              <path d="M138,88 C142,76 156,74 166,78 L184,96 L176,152 L170,218 L128,218 L126,152 Z" fill="#dcdad6" />
+              <!-- Lapel & bowtie -->
+              <path d="M148,79 L154,104 L162,79" fill="#f3f1ed" />
+              <path d="M149,82 L154,84 L159,82 L159,86 L154,84 L149,86 Z" fill="#7c7e88" />
+              <!-- Groom extended arm holding bride hand -->
+              <path d="M180,96 C192,102 198,94 202,84 L194,80 C190,87 184,90 176,88" fill="#dcdad6" />
+              <!-- Head -->
+              <ellipse cx="152" cy="58" rx="13" ry="15" fill="#f5ebe0" />
+              <!-- Curly hair -->
+              <path d="M139,56 C137,43 148,37 159,41 C167,44 168,54 163,60 C161,52 155,48 148,49 C143,50 141,53 139,56 Z" fill="#d9cbb7" />
+              <!-- Gentle smile & eyes -->
+              <circle cx="147" cy="57" r="1.2" fill="#2a2d36" stroke="none" />
+              <circle cx="156" cy="57" r="1.2" fill="#2a2d36" stroke="none" />
+              <path d="M149,65 Q152,68 156,65" fill="none" stroke-width="1" />
+            </g>
+            <!-- Bride (left, three-quarter back, flowing gown) -->
+            <g stroke="#2a2d36" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Flowing gown -->
+              <path d="M98,94 L126,92 C134,118 146,162 156,218 L48,218 C64,174 84,132 98,94 Z" fill="#e9e6e2" />
+              <!-- Subtle gown fold lines -->
+              <path d="M104,118 C98,150 86,184 74,216" stroke="#b5b1aa" stroke-width="0.9" />
+              <path d="M118,122 C122,154 128,186 134,216" stroke="#b5b1aa" stroke-width="0.9" />
+              <!-- Bride arm reaching to groom shoulder -->
+              <path d="M124,94 C138,88 152,82 162,78" stroke="#f5ebe0" stroke-width="7" />
+              <path d="M124,94 C138,88 152,82 162,78" stroke="#2a2d36" stroke-width="1.1" />
+              <!-- Bride arm holding groom hand -->
+              <path d="M98,96 C92,110 88,122 92,126" stroke="#f5ebe0" stroke-width="6" />
+              <!-- Head & wavy hair -->
+              <ellipse cx="109" cy="60" rx="12" ry="14" fill="#f5ebe0" />
+              <path d="M100,48 C93,56 90,72 95,86 C103,88 114,84 118,74 C122,64 121,49 109,46 C105,45 102,46 100,48 Z" fill="#e4d6c2" />
+              <path d="M104,54 C101,64 100,74 104,82" stroke="#b8a68e" stroke-width="0.9" />
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SCENE 2: SAVE THE DATE — WARM BANQUET HALL & WAITER
+           ===================================================== -->
+      <section class="scene scene-banquet" data-scene="1" aria-label="Save the Date: Aula Jamuan">
+        <div class="plaster-wall" aria-hidden="true"></div>
+        <div class="spotlight-beam beam-warm" aria-hidden="true"></div>
+
+        <div class="scene-copy scene-copy-banquet">
+          <p class="banquet-script anim-ink-write">Save the Date</p>
+          <p class="banquet-date anim-fade-up delay-2" data-bind="fullDate">Sabtu, 23 Oktober 2027</p>
+          <p class="banquet-sub anim-fade-up delay-3">Tandai hari istimewa kami dalam kalender Anda</p>
+        </div>
+
+        <!-- Subtle background banquet table illustration -->
+        <svg class="banquet-table-svg" viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g stroke="#5c4936" stroke-width="1" opacity="0.52">
+            <!-- Draped table -->
+            <path d="M18,125 L165,125 L168,180 L12,180 Z" fill="#d9cab6" />
+            <!-- Chairs -->
+            <path d="M225,105 Q245,95 262,108 L260,175 M226,112 L226,175 M226,138 L262,138" />
+            <path d="M286,105 Q306,95 323,108 L321,175 M287,112 L287,175 M287,138 L323,138" />
+            <path d="M346,105 Q366,95 383,108 L381,175 M347,112 L347,175 M347,138 L383,138" />
+            <!-- Wine bottle & glasses -->
+            <rect x="132" y="96" width="12" height="29" rx="3" fill="#7c4a4a" />
+            <path d="M62,125 V108 M56,108 h12 M62,108 l-4,-10 h8 Z" />
+            <path d="M98,125 V108 M92,108 h12 M98,108 l-4,-10 h8 Z" />
+          </g>
+        </svg>
+
+        <!-- Walking Tuxedo Waiter carrying Martini Tray + Cast Shadow -->
+        <div class="waiter-walk-track" aria-hidden="true">
+          <svg class="waiter-svg" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Cast shadow on plaster wall -->
+            <g transform="translate(-26, -12) scale(1.06)" opacity="0.22" fill="#2e241b">
+              <ellipse cx="98" cy="68" rx="18" ry="20" />
+              <path d="M74,98 L120,98 L130,275 L72,275 Z" />
+              <path d="M118,128 L168,118 L174,132 L120,148 Z" />
+            </g>
+            <!-- Waiter figure -->
+            <g stroke="#2a2622" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Body in pale ivory tailcoat -->
+              <path d="M92,100 L128,100 L142,278 L86,278 Z" fill="#eae6df" />
+              <path d="M128,104 L112,138 L108,100" fill="#dcd7cf" />
+              <!-- Head profile facing right -->
+              <ellipse cx="106" cy="68" rx="15" ry="17" fill="#f5eae0" />
+              <!-- Nose profile -->
+              <path d="M120,65 L125,70 L120,73" fill="#f5eae0" />
+              <!-- Curly vintage hair -->
+              <path d="M91,68 C87,52 100,44 114,49 C120,52 121,58 117,60 C112,56 105,57 100,63 C98,67 96,74 91,68 Z" fill="#f0ece6" />
+              <!-- Mustache & smile -->
+              <path d="M114,76 Q119,75 123,77" stroke-width="1.1" />
+              <circle cx="116" cy="66" r="1.2" fill="#2a2622" stroke="none" />
+              <!-- Bowtie -->
+              <path d="M122,92 L128,96 L122,100 Z" fill="#4f525c" />
+              <!-- Raised arm holding tray -->
+              <path d="M118,136 C138,144 156,138 164,122 L154,116 C148,128 136,132 120,124" fill="#eae6df" />
+              <!-- Tray & 2 Olive Martinis -->
+              <g class="tray-balance">
+                <ellipse cx="182" cy="114" rx="46" ry="5" fill="#d9d5ce" />
+                <!-- Martini 1 -->
+                <path d="M162,112 V88 M152,112 h20" />
+                <polygon points="146,72 178,72 162,90" fill="rgba(236,245,242,0.72)" />
+                <line x1="164" y1="68" x2="156" y2="82" stroke="#5b5446" stroke-width="1" />
+                <circle cx="160" cy="76" r="3" fill="#6f8054" stroke="#3c462d" stroke-width="0.8" />
+                <!-- Martini 2 -->
+                <path d="M202,112 V88 M192,112 h20" />
+                <polygon points="186,72 218,72 202,90" fill="rgba(236,245,242,0.72)" />
+                <line x1="204" y1="68" x2="196" y2="82" stroke="#5b5446" stroke-width="1" />
+                <circle cx="200" cy="76" r="3" fill="#6f8054" stroke="#3c462d" stroke-width="0.8" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SCENE 3: EVENT SCHEDULE & VENUE (BORDERLESS VINTAGE)
+           ===================================================== -->
+      <section class="scene scene-details" data-scene="2" aria-label="Jadwal dan Lokasi Acara">
+        <div class="plaster-evening" aria-hidden="true"></div>
+        <div class="bokeh-layer" id="bokehLayer" aria-hidden="true"></div>
+
+        <div class="cinema-open-layout">
+          <p class="open-kicker anim-fade-down">WITH JOY &amp; GRATITUDE</p>
+          <h2 class="open-script anim-ink-write delay-1" data-bind="coupleNames">Alya &amp; Radit</h2>
+          <p class="open-invite anim-fade-up delay-1">
+            Dengan penuh hormat mengundang Anda<br />untuk merayakan hari bahagia kami
+          </p>
+
+          <div class="vintage-hairline anim-line-draw delay-2" aria-hidden="true"></div>
+
+          <div class="open-schedule anim-fade-up delay-2">
+            <div class="sched-item">
+              <span class="open-label">PEMBERKATAN</span>
+              <strong data-bind="ceremonyTime">16.00 WIB</strong>
+            </div>
+            <span class="sched-dot" aria-hidden="true">✦</span>
+            <div class="sched-item">
+              <span class="open-label">RESEPSI &amp; PESTA</span>
+              <strong data-bind="receptionTime">18.30 WIB</strong>
+            </div>
+          </div>
+
+          <div class="vintage-hairline short anim-line-draw delay-3" aria-hidden="true"></div>
+
+          <div class="open-venue anim-fade-up delay-3">
+            <span class="open-label">LOKASI ACARA</span>
+            <strong data-bind="venueName">Château de Lumière</strong>
+            <span class="open-addr" data-bind="venueAddress">Jl. Taman Kemang Selatan No. 88, Jakarta Selatan</span>
+          </div>
+
+          <a href="https://maps.google.com/?q=Kemang+Jakarta+Selatan" target="_blank" rel="noopener noreferrer" class="open-text-link anim-fade-up delay-3" id="mapsLink">
+            Lihat Lokasi di Peta ↗
+          </a>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SCENE 4: COUNTDOWN (BORDERLESS CINEMATIC TYPOGRAPHY)
+           ===================================================== -->
+      <section class="scene scene-countdown" data-scene="3" aria-label="Hitung Mundur">
+        <div class="twilight-wash" aria-hidden="true"></div>
+        <div class="spotlight-beam beam-warm" aria-hidden="true"></div>
+
+        <div class="cinema-open-layout countdown-open">
+          <p class="open-kicker anim-fade-down">COUNTING THE MOMENTS</p>
+          <p class="open-script countdown-script anim-ink-write delay-1">Menuju Hari Bahagia</p>
+
+          <div class="vintage-hairline short anim-line-draw delay-2" aria-hidden="true"></div>
+
+          <div class="bare-countdown anim-fade-up delay-2" aria-label="Hitung mundur">
+            <div class="bare-unit">
+              <span id="cdDays">00</span>
+              <small>HARI</small>
+            </div>
+            <em class="bare-sep">:</em>
+            <div class="bare-unit">
+              <span id="cdHours">00</span>
+              <small>JAM</small>
+            </div>
+            <em class="bare-sep">:</em>
+            <div class="bare-unit">
+              <span id="cdMinutes">00</span>
+              <small>MENIT</small>
+            </div>
+            <em class="bare-sep">:</em>
+            <div class="bare-unit">
+              <span id="cdSeconds">00</span>
+              <small>DETIK</small>
+            </div>
+          </div>
+
+          <p class="countdown-quote anim-fade-up delay-3">
+            “Setiap detik membawa kita lebih dekat<br />pada awal kisah yang indah.”
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SCENE 5: MIDNIGHT FIREWORKS & CELEBRATION
+           ===================================================== -->
+      <section class="scene scene-party" data-scene="4" aria-label="Perayaan & Kembang Api">
+        <canvas class="sky-canvas" id="fireworksCanvas" aria-hidden="true"></canvas>
+
+        <div class="scene-copy scene-copy-party">
+          <p class="party-kicker anim-fade-down">LET'S CELEBRATE</p>
+          <h2 class="party-script anim-fade-up delay-1">Under the Stars</h2>
+          <p class="party-sub anim-fade-up delay-2">Musik, tawa, dan kembang api di malam istimewa kami</p>
+        </div>
+
+        <!-- Illuminated Château Silhouette -->
+        <div class="party-chateau">
+          <svg class="chateau-svg" viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="18,110 42,54 66,110" fill="#63636b" stroke="#23242b" stroke-width="1" />
+            <rect x="20" y="110" width="44" height="125" fill="#d0c9be" stroke="#23242b" stroke-width="1" />
+            <polygon points="334,110 358,54 382,110" fill="#63636b" stroke="#23242b" stroke-width="1" />
+            <rect x="336" y="110" width="44" height="125" fill="#d0c9be" stroke="#23242b" stroke-width="1" />
+            <polygon points="62,124 94,76 306,76 338,124" fill="#77767e" stroke="#23242b" stroke-width="1" />
+            <rect x="64" y="124" width="272" height="115" fill="#dad3c8" stroke="#23242b" stroke-width="1" />
+            <polygon points="134,124 200,88 266,124" fill="#e5dfd5" stroke="#23242b" stroke-width="1" />
+            <g fill="#f5e6bf" stroke="#36342f" stroke-width="0.9">
+              <rect x="92" y="140" width="18" height="28" rx="2" />
+              <rect x="122" y="140" width="18" height="28" rx="2" />
+              <rect x="160" y="140" width="16" height="28" rx="2" />
+              <rect x="191" y="140" width="18" height="30" rx="2" />
+              <rect x="224" y="140" width="16" height="28" rx="2" />
+              <rect x="260" y="140" width="18" height="28" rx="2" />
+              <rect x="290" y="140" width="18" height="28" rx="2" />
+            </g>
+            <!-- Cypress flanking trees -->
+            <path d="M40,250 C24,210 26,145 44,110 C58,145 60,210 46,250 Z" fill="#5e6c57" stroke="#23242b" stroke-width="1" />
+            <path d="M358,250 C342,210 344,145 362,110 C376,145 378,210 364,250 Z" fill="#5e6c57" stroke="#23242b" stroke-width="1" />
+          </svg>
+        </div>
+
+        <!-- Dancing Guests & Tuba Musician -->
+        <div class="party-guests-layer" aria-hidden="true">
+          <svg class="guests-svg" viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Guest 1: Laughing man in cream suit + red tie -->
+            <g class="bob-1" stroke="#262426" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M72,92 L116,92 L124,178 L66,178 Z" fill="#dfd9d2" />
+              <path d="M76,96 L56,42" stroke="#dfd9d2" stroke-width="12" />
+              <path d="M76,96 L56,42" stroke="#262426" stroke-width="1.1" />
+              <path d="M94,94 L98,128" stroke="#c05c56" stroke-width="4" />
+              <ellipse cx="94" cy="70" rx="12" ry="14" fill="#f3e6d8" />
+              <path d="M82,66 C82,52 98,50 106,62" fill="#d7c2aa" />
+              <path d="M90,74 Q94,78 99,74" fill="none" />
+            </g>
+
+            <!-- Guest 2: Joyful woman in powder-blue dress with arms up -->
+            <g class="bob-2" stroke="#262426" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M180,86 L210,86 L232,174 Q202,162 174,178 Z" fill="#b7cade" />
+              <!-- Arms raised -->
+              <path d="M182,88 L168,42" stroke="#f3e6d8" stroke-width="7" />
+              <path d="M208,88 L222,42" stroke="#f3e6d8" stroke-width="7" />
+              <ellipse cx="195" cy="64" rx="11" ry="13" fill="#f3e6d8" />
+              <path d="M183,60 C186,47 204,48 207,60" fill="#e5d09b" />
+              <path d="M191,68 Q195,72 199,68" fill="none" />
+            </g>
+
+            <!-- Guest 3: Smiling musician playing large pale-gold tuba -->
+            <g class="bob-3" stroke="#262426" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M294,88 L358,88 L368,178 L286,178 Z" fill="#dcd7cf" />
+              <ellipse cx="322" cy="66" rx="12" ry="14" fill="#f3e6d8" />
+              <path d="M310,62 C310,49 328,49 334,62" fill="#9c7e62" />
+              <!-- Big wrapping tuba/sousaphone -->
+              <ellipse cx="308" cy="70" rx="28" ry="30" fill="#e9dfc0" stroke="#6d5d3d" stroke-width="1.3" />
+              <ellipse cx="308" cy="70" rx="18" ry="20" fill="#d9cca4" stroke="#857452" stroke-width="1" />
+              <path d="M286,92 C282,130 318,154 352,134 C368,124 366,102 348,96" fill="none" stroke="#e4d6b0" stroke-width="18" />
+              <path d="M286,92 C282,130 318,154 352,134 C368,124 366,102 348,96" fill="none" stroke="#5b4f39" stroke-width="1.2" />
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SCENE 6: RSVP & CLOSING CREDITS (BORDERLESS)
+           ===================================================== -->
+      <section class="scene scene-rsvp" data-scene="5" aria-label="Konfirmasi Kehadiran">
+        <canvas class="sky-canvas" id="starsCanvas2" aria-hidden="true"></canvas>
+        <div class="moon-orb moon-right" aria-hidden="true"></div>
+
+        <div class="rsvp-closing-card anim-fade-up">
+          <p class="rc-kicker">THE FINAL SCENE</p>
+          <h2 class="rc-script" data-bind="coupleNames">Alya &amp; Radit</h2>
+          <p class="rc-desc">
+            Mohon konfirmasi kehadiran Anda agar kami dapat menyambut Anda dengan penuh kehangatan.
+          </p>
+
+          <div class="rc-confirmed" id="rcConfirmed" hidden></div>
+
+          <div class="rc-actions">
+            <button type="button" class="btn-gold" id="openRsvpBtn">Konfirmasi Kehadiran</button>
+            <button type="button" class="btn-ghost" id="replayFilmBtn">↺ Putar Ulang Film</button>
+          </div>
+
+          <div class="rc-wishes" id="rcWishes">
+            <p class="rc-wishes-title">Ucapan Tamu (<span id="wishCount">0</span>)</p>
+            <div class="rc-wishes-list" id="rcWishesList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tap Zones for manual prev/next navigation -->
+      <button type="button" class="tap-zone tap-left" id="tapPrev" aria-label="Adegan sebelumnya"></button>
+      <button type="button" class="tap-zone tap-right" id="tapNext" aria-label="Adegan berikutnya"></button>
+
+      <!-- Bottom Cinema Playback Controls -->
+      <div class="bottom-controls">
+        <button type="button" class="ctrl-pill" id="prevSceneBtn" aria-label="Adegan sebelumnya">‹</button>
+        <button type="button" class="ctrl-pill ctrl-play" id="playPauseBtn" aria-label="Jeda atau putar film">
+          <span class="lbl-pause">❚❚ Jeda</span>
+          <span class="lbl-play">▶ Putar</span>
+        </button>
+        <span class="scene-counter" id="sceneCounter">1 / 6</span>
+        <button type="button" class="ctrl-pill" id="nextSceneBtn" aria-label="Adegan berikutnya">›</button>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- RSVP Modal -->
+  <div class="modal-overlay" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeRsvpBtn" aria-label="Tutup">&times;</button>
+      <p class="modal-kicker">RSVP</p>
+      <h3 id="rsvpTitle">Konfirmasi Kehadiran</h3>
+      <form id="rsvpForm" novalidate>
+        <label class="field">
+          <span>Nama Lengkap *</span>
+          <input type="text" id="rsvpName" required maxlength="60" placeholder="Contoh: Budi Santoso" />
+          <small class="field-error" id="rsvpNameError" hidden>Mohon isi nama lengkap Anda.</small>
+        </label>
+        <div class="field">
+          <span>Kehadiran *</span>
+          <div class="att-row">
+            <button type="button" class="att-pill is-selected" data-status="Hadir">Ya, Hadir</button>
+            <button type="button" class="att-pill" data-status="Tidak Hadir">Belum Bisa</button>
+          </div>
+          <input type="hidden" id="rsvpStatus" value="Hadir" />
+        </div>
+        <label class="field" id="countField">
+          <span>Jumlah Tamu</span>
+          <select id="rsvpCount">
+            <option value="1">1 Orang</option>
+            <option value="2">2 Orang</option>
+            <option value="3">3 Orang</option>
+            <option value="4">4 Orang</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Ucapan &amp; Doa</span>
+          <textarea id="rsvpMessage" rows="3" maxlength="260" placeholder="Tuliskan doa terbaik Anda..."></textarea>
+        </label>
+        <button type="submit" class="btn-gold full-width">Kirim Konfirmasi</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fernanda &amp; Josue — Undangan Pernikahan</title>
+  <meta name="description" content="Undangan Pernikahan Digital Fernanda & Josue — Dengan penuh hormat kami mengundang Anda untuk merayakan hari bahagia kami." />
+
+  <!-- Google Fonts matching reference typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+
+  <!-- Hidden SVG filters for authentic handmade deckle/torn paper edges -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="torn-paper-edge" x="-6%" y="-6%" width="112%" height="112%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="torn-paper-soft" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="4" seed="14" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <!-- Scalloped arch clip path for envelope liners (exact shape from reference) -->
+      <clipPath id="envelope-arch-clip" clipPathUnits="objectBoundingBox">
+        <path d="M 0,1 L 0,0.28 C 0.08,0.28 0.16,0.20 0.18,0.12 C 0.25,0.03 0.37,0 0.5,0 C 0.63,0 0.75,0.03 0.82,0.12 C 0.84,0.20 0.92,0.28 1,0.28 L 1,1 Z" />
+      </clipPath>
+      <!-- Scalloped wax seal / tag shape for Dress Code & Gift tags -->
+      <clipPath id="scallop-badge-clip" clipPathUnits="objectBoundingBox">
+        <path d="M 0.5,0.01 C 0.58,0.01 0.62,0.06 0.69,0.08 C 0.76,0.10 0.83,0.09 0.88,0.14 C 0.93,0.19 0.92,0.26 0.94,0.33 C 0.96,0.40 0.99,0.44 0.99,0.5 C 0.99,0.56 0.96,0.60 0.94,0.67 C 0.92,0.74 0.93,0.81 0.88,0.86 C 0.83,0.91 0.76,0.90 0.69,0.92 C 0.62,0.94 0.58,0.99 0.5,0.99 C 0.42,0.99 0.38,0.94 0.31,0.92 C 0.24,0.90 0.17,0.91 0.12,0.86 C 0.07,0.81 0.08,0.74 0.06,0.67 C 0.04,0.60 0.01,0.56 0.01,0.5 C 0.01,0.44 0.04,0.40 0.06,0.33 C 0.08,0.26 0.07,0.19 0.12,0.14 C 0.17,0.09 0.24,0.10 0.31,0.08 C 0.38,0.06 0.42,0.01 0.5,0.01 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Top gold reading progress ribbon -->
+  <div class="story-progress-bar" id="storyProgressBar" aria-hidden="true"></div>
+
+  <!-- Ambient subtle dust/petal layer on desktop backdrop -->
+  <div class="ambient-particles" id="ambientParticles" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       INTERACTIVE OPENING ENVELOPE OVERLAY
+       "pas pembuka tu kayak ada bukak sesuatu"
+       ========================================================= -->
+  <div class="opening-overlay" id="openingOverlay" role="dialog" aria-label="Pembuka Undangan">
+    <div class="opening-backdrop"></div>
+    <div class="opening-content">
+      <p class="opening-kicker">UNDANGAN PERNIKAHAN</p>
+      <h1 class="opening-names" data-bind="coupleUpper">FERNANDA &amp; JOSUE</h1>
+      <p class="opening-guest" id="openingGuest">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+
+      <!-- 3D Interactive Wax-Sealed Envelope -->
+      <div class="intro-envelope-stage" id="introEnvelopeStage">
+        <div class="intro-envelope" id="introEnvelope" tabindex="0" role="button" aria-label="Buka Amplop Undangan">
+          <!-- Back inner shadow -->
+          <div class="env-back"></div>
+
+          <!-- Inner oil painting liner peeking inside -->
+          <div class="env-liner">
+            <img src="assets/envelope-painting.jpg" alt="Lukisan pohon zaitun klasik" />
+          </div>
+
+          <!-- Cream letter card that slides up when opened -->
+          <div class="env-letter-preview">
+            <span class="env-letter-script" data-bind="coupleScript">Fernanda &amp; Josue</span>
+            <span class="env-letter-date" data-bind="displayDateShort">20 . 10 . 2027</span>
+            <span class="env-letter-line"></span>
+            <span class="env-letter-note">Kami Mengundang Anda</span>
+          </div>
+
+          <!-- Envelope side & bottom folded pockets -->
+          <div class="env-pocket-left"></div>
+          <div class="env-pocket-right"></div>
+          <div class="env-pocket-bottom"></div>
+
+          <!-- 3D Rotating Top Scalloped Flap -->
+          <div class="env-flap">
+            <div class="env-flap-outer"></div>
+            <div class="env-flap-inner">
+              <img src="assets/envelope-painting.jpg" alt="" />
+            </div>
+          </div>
+
+          <!-- Clickable Embossed Gold Wax Seal -->
+          <div class="env-seal-wrap" id="envSealWrap">
+            <span class="seal-pulse-ring"></span>
+            <span class="seal-pulse-ring delay"></span>
+            <img src="assets/gold-wax-seal.png" alt="Segel Lilin Emas" class="env-seal-img" />
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="open-cta-btn" id="openInviteBtn">
+        <span>Buka Undangan</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M3 8l9 6 9-6" />
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+        </svg>
+      </button>
+      <p class="opening-hint">Sentuh segel lilin atau tombol untuk membuka</p>
+    </div>
+
+    <!-- Burst particles spawned on open -->
+    <div class="open-burst" id="openBurst" aria-hidden="true"></div>
+  </div>
+
+  <!-- =========================================================
+       MAIN SCROLLABLE INVITATION SHEET
+       ========================================================= -->
+  <div class="page-shell">
+    <main class="invitation-canvas" id="invitationCanvas">
+
+      <!-- Subtle drifting botanical petals / gold motes inside the sheet -->
+      <div class="canvas-petals" id="canvasPetals" aria-hidden="true"></div>
+
+      <!-- Back to catalog pill -->
+      <a href="../../index.html" class="back-catalog-pill" aria-label="Kembali ke katalog template">
+        ← Katalog
+      </a>
+
+      <!-- Floating quick audio toggle (appears after opening) -->
+      <button type="button" class="floating-music-btn" id="floatingMusicBtn" aria-label="Putar atau jeda musik">
+        <svg class="icon-music-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+        <svg class="icon-music-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+          <line x1="2" y1="2" x2="22" y2="22" />
+        </svg>
+      </button>
+
+      <!-- =====================================================
+           SECTION 1: HERO ENVELOPE & COUPLE HEADER
+           ===================================================== -->
+      <section class="section hero-section" id="hero">
+        <h2 class="hero-title reveal reveal-down" data-bind="coupleUpper">FERNANDA &amp; JOSUE</h2>
+
+        <div class="hero-envelope-card reveal reveal-scale" style="--delay: 120ms;">
+          <!-- Scalloped vintage oil painting inside open envelope -->
+          <div class="hero-env-arch">
+            <img src="assets/envelope-painting.jpg" alt="Pemandangan pohon zaitun klasik" class="parallax-soft" data-parallax="18" />
+          </div>
+          <!-- Olive folded front envelope flaps -->
+          <div class="hero-env-flaps">
+            <div class="hero-flap-left"></div>
+            <div class="hero-flap-right"></div>
+            <div class="hero-flap-bottom"></div>
+          </div>
+          <!-- Gold Wax Seal at bottom crease -->
+          <img src="assets/gold-wax-seal.png" alt="Segel Emas" class="hero-env-seal seal-float" />
+        </div>
+
+        <div class="scroll-indicator reveal reveal-up" style="--delay: 320ms;">
+          <span>Gulir ke bawah</span>
+          <div class="scroll-chevron"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 2: MUSIC PLAYER (TORN PAPER CARD)
+           ===================================================== -->
+      <section class="section music-section" id="music">
+        <div class="torn-card-wrap reveal reveal-up">
+          <div class="torn-paper music-card">
+            <div class="torn-bg"></div>
+            <div class="torn-content">
+              <p class="music-label">Putar untuk mendengarkan lagu kami</p>
+
+              <div class="music-progress-track" id="progressTrack" role="slider" aria-label="Progres lagu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="music-progress-fill" id="progressFill"></div>
+                <span class="music-progress-dot" id="progressDot"></span>
+              </div>
+
+              <div class="music-controls">
+                <button type="button" class="ctrl-btn" id="shuffleBtn" aria-label="Acak">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polyline points="16 3 21 3 21 8" />
+                    <line x1="4" y1="20" x2="21" y2="3" />
+                    <polyline points="21 16 21 21 16 21" />
+                    <line x1="15" y1="15" x2="21" y2="21" />
+                    <line x1="4" y1="4" x2="9" y2="9" />
+                  </svg>
+                </button>
+                <button type="button" class="ctrl-btn" id="prevBtn" aria-label="Sebelumnya">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="4" y="5" width="2.5" height="14" rx="1" />
+                    <polygon points="19,5 8,12 19,19" />
+                  </svg>
+                </button>
+                <button type="button" class="play-btn" id="playPauseBtn" aria-label="Putar lagu">
+                  <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="8,5 20,12 8,19" />
+                  </svg>
+                  <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="5" width="4" height="14" rx="1" />
+                    <rect x="14" y="5" width="4" height="14" rx="1" />
+                  </svg>
+                </button>
+                <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Berikutnya">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5,5 16,12 5,19" />
+                    <rect x="17.5" y="5" width="2.5" height="14" rx="1" />
+                  </svg>
+                </button>
+                <button type="button" class="ctrl-btn active" id="repeatBtn" aria-label="Ulangi">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polyline points="17 1 21 5 17 9" />
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                    <polyline points="7 23 3 19 7 15" />
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                  </svg>
+                </button>
+              </div>
+              <p class="music-track-title" id="trackTitle">Serenade in Olive — Music Box</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 3: QUOTE & COUPLE NAMES
+           (Torn Paper + Vintage Letter + Anthurium Leaf + Sage Seal)
+           ===================================================== -->
+      <section class="section quote-section" id="couple">
+        <div class="quote-collage">
+          <!-- Anthurium leaf peeking top-right -->
+          <img src="assets/anthurium-leaf.png" alt="" class="decor-leaf leaf-quote reveal reveal-rotate" style="--delay: 260ms;" />
+
+          <!-- Vintage handwritten script letter tucked behind right -->
+          <div class="vintage-letter-layer letter-quote reveal reveal-right" style="--delay: 140ms;">
+            <img src="assets/vintage-letter.jpg" alt="" />
+          </div>
+
+          <!-- Sage wax seal with tassel stem at bottom-right -->
+          <div class="sage-stem-seal reveal reveal-pop" style="--delay: 380ms;" aria-hidden="true">
+            <span class="sage-seal-disc"></span>
+            <span class="sage-seal-stem"></span>
+          </div>
+
+          <!-- Main Torn Paper Invitation Card -->
+          <div class="torn-paper quote-card reveal reveal-left">
+            <div class="torn-bg"></div>
+            <div class="torn-content">
+              <p class="quote-text">
+                “Kami tidak saling mencari,<br />
+                namun tahu bahwa kami akan saling<br />
+                menemukan.”
+              </p>
+              <p class="quote-author">— Julio Cortázar</p>
+
+              <p class="blessing-label">DENGAN RAHMAT TUHAN &amp; KEDUA ORANG TUA KAMI</p>
+              <p class="blessing-sub">KAMI:</p>
+
+              <div class="couple-script-block">
+                <span class="script-name" data-bind="bride">Fernanda</span>
+                <span class="script-amp">&amp;</span>
+                <span class="script-name" data-bind="groom">Josue</span>
+              </div>
+
+              <p class="invite-line">
+                Dengan penuh hormat mengundang Anda<br />
+                di hari pernikahan kami
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 3.5: LOVE STORY ("KISAH KAMI" — STORYTELLING)
+           ===================================================== -->
+      <section class="section story-section" id="story">
+        <div class="story-ornament reveal reveal-scale" aria-hidden="true">
+          <svg viewBox="0 0 220 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path class="draw-path" d="M8 12 H88 M132 12 H212" />
+            <path class="draw-path" d="M110 4 C105 9, 105 15, 110 20 C115 15, 115 9, 110 4 Z" />
+            <circle cx="96" cy="12" r="2" fill="currentColor" />
+            <circle cx="124" cy="12" r="2" fill="currentColor" />
+          </svg>
+        </div>
+
+        <p class="story-kicker reveal reveal-down">BABAK PERJALANAN KAMI</p>
+        <h3 class="story-heading reveal reveal-up" style="--delay: 80ms;">Kisah Cinta</h3>
+
+        <div class="story-timeline" id="storyTimeline">
+          <div class="story-line" aria-hidden="true">
+            <div class="story-line-fill" id="storyLineFill"></div>
+          </div>
+
+          <article class="story-chapter reveal reveal-left" style="--delay: 80ms;">
+            <span class="story-node" aria-hidden="true"></span>
+            <div class="torn-paper story-card">
+              <div class="torn-bg"></div>
+              <div class="torn-content">
+                <span class="chapter-year">2022 • BAB I</span>
+                <h4 class="chapter-title">Pertemuan Pertama</h4>
+                <p class="chapter-text">
+                  Dari sebuah pertemuan sederhana yang tak direncanakan, tawa ringan dan percakapan hangat perlahan menjadi ruang pulang yang paling kami nantikan.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-chapter reveal reveal-right" style="--delay: 140ms;">
+            <span class="story-node" aria-hidden="true"></span>
+            <div class="torn-paper story-card">
+              <div class="torn-bg"></div>
+              <div class="torn-content">
+                <span class="chapter-year">2024 • BAB II</span>
+                <h4 class="chapter-title">Tumbuh &amp; Belajar Bersama</h4>
+                <p class="chapter-text">
+                  Musim berganti, langkah kami semakin seirama. Kami belajar saling menggenggam dalam suka, saling menguatkan dalam diam, dan mensyukuri hal-hal kecil.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-chapter reveal reveal-left" style="--delay: 200ms;">
+            <span class="story-node" aria-hidden="true"></span>
+            <div class="torn-paper story-card">
+              <div class="torn-bg"></div>
+              <div class="torn-content">
+                <span class="chapter-year">2026 • BAB III</span>
+                <h4 class="chapter-title">Satu Janji Tulus</h4>
+                <p class="chapter-text">
+                  Di bawah langit senja yang tenang, satu pertanyaan sederhana terucap dan dijawab dengan yakin: berjalan bersama untuk seumur hidup.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-chapter reveal reveal-scale" style="--delay: 260ms;">
+            <span class="story-node is-accent" aria-hidden="true"></span>
+            <div class="olive-card story-card-olive">
+              <span class="chapter-year-light">2027 • BAB IV</span>
+              <h4 class="chapter-title-light">Hari Bahagia Kami</h4>
+              <p class="chapter-text-light">
+                Dan kini, babak paling indah pun dimulai. Kehadiran serta doa tulus Anda akan menyempurnakan awal kisah baru kami.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <img src="assets/anthurium-leaf.png" alt="" class="decor-leaf leaf-story reveal reveal-rotate" style="--delay: 220ms;" />
+      </section>
+
+      <!-- =====================================================
+           SECTION 4: SAVE THE DATE & CALENDAR
+           ===================================================== -->
+      <section class="section calendar-section" id="date">
+        <div class="calendar-collage">
+          <div class="torn-paper calendar-card reveal reveal-up">
+            <div class="torn-bg"></div>
+            <div class="torn-content">
+              <p class="calendar-quote">
+                “Cinta telah menulis kisah kami,<br />
+                dan kami ingin Anda menjadi bagian<br />
+                dari bab yang indah ini.”
+              </p>
+
+              <p class="cal-month-top" data-bind="monthUpper">OKTOBER</p>
+              <div class="cal-date-banner">
+                <span class="cal-day-name" data-bind="dayNameUpper">SABTU</span>
+                <span class="cal-day-num" data-bind="dayNumber">23</span>
+                <span class="cal-year-num" data-bind="year">2027</span>
+              </div>
+
+              <p class="cal-script-heading">Hari Bahagia</p>
+              <p class="cal-month-sub" data-bind="monthYearUpper">OKTOBER 2027</p>
+
+              <!-- Dynamically generated calendar grid -->
+              <div class="calendar-grid" id="calendarGrid" aria-label="Kalender Pernikahan"></div>
+            </div>
+          </div>
+
+          <!-- Anthurium leaf bottom-right -->
+          <img src="assets/anthurium-leaf.png" alt="" class="decor-leaf leaf-calendar reveal reveal-rotate" style="--delay: 240ms;" />
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 5: CEREMONY & RECEPTION LOCATION
+           (Mini Green Envelope + Bronze Seal + Torn Paper Card)
+           ===================================================== -->
+      <section class="section venue-section" id="venue">
+        <div class="venue-collage">
+          <!-- Floating bronze wax seal on left -->
+          <img src="assets/bronze-wax-seal.png" alt="" class="decor-seal seal-venue-left reveal reveal-pop" style="--delay: 180ms;" />
+
+          <!-- Mini folded olive envelope tucked behind top-right -->
+          <div class="mini-envelope reveal reveal-right" style="--delay: 100ms;" aria-hidden="true">
+            <div class="mini-env-flap"></div>
+            <img src="assets/gold-wax-seal.png" alt="" class="mini-env-seal" />
+          </div>
+
+          <!-- Torn paper venue card -->
+          <div class="torn-paper venue-card reveal reveal-up" style="--delay: 200ms;">
+            <div class="torn-bg"></div>
+            <div class="torn-content">
+              <h3 class="venue-heading">PEMBERKATAN &amp; RESEPSI</h3>
+              <div class="venue-split">
+                <div class="venue-time" data-bind="venueTime">14.30 WIB</div>
+                <div class="venue-divider"></div>
+                <div class="venue-details">
+                  <strong data-bind="venueName">Casa Hacienda<br />Manzana Verde</strong>
+                  <span data-bind="venueAddress">Jl. Raya Botanical Garden No. 220,<br />Jakarta Selatan</span>
+                </div>
+              </div>
+              <a href="https://maps.google.com/?q=Jakarta+Selatan" target="_blank" rel="noopener noreferrer" class="outline-pill-btn" id="mapsLink">
+                Lihat Lokasi
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 6: ITINERARY / RANGKAIAN ACARA
+           (Olive Green Card + Vintage Letter + Scroll-Draw Timeline)
+           ===================================================== -->
+      <section class="section itinerary-section" id="itinerary">
+        <div class="itinerary-collage">
+          <!-- Vintage handwritten script sheet behind left -->
+          <div class="vintage-letter-layer letter-itinerary reveal reveal-left" style="--delay: 120ms;">
+            <img src="assets/vintage-letter.jpg" alt="" />
+          </div>
+
+          <!-- Olive green itinerary card -->
+          <div class="olive-card itinerary-card reveal reveal-up">
+            <h3 class="olive-title">RANGKAIAN ACARA</h3>
+
+            <div class="timeline" id="timeline">
+              <div class="timeline-rail">
+                <div class="timeline-progress" id="timelineProgress"></div>
+              </div>
+
+              <!-- Item 1: Right text, Left icon -->
+              <div class="timeline-row reveal reveal-up" style="--delay: 80ms;">
+                <div class="tl-side tl-left tl-icon-wrap">
+                  <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M9 30V15a9 9 0 0 1 18 0v15" />
+                    <path d="M12 30V16a6 6 0 0 1 12 0v14" />
+                    <path d="M6 30h24" />
+                    <path d="M18 4l1.2 2.4 2.6.4-1.9 1.8.5 2.6L18 10l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z" />
+                  </svg>
+                </div>
+                <span class="tl-dot"></span>
+                <div class="tl-side tl-right tl-text">
+                  <span class="tl-time">14.30 WIB</span>
+                  <span class="tl-label">AKAD &amp; PEMBERKATAN</span>
+                </div>
+              </div>
+
+              <!-- Item 2: Left text, Right icon -->
+              <div class="timeline-row reveal reveal-up" style="--delay: 140ms;">
+                <div class="tl-side tl-left tl-text align-right">
+                  <span class="tl-time">15.30 WIB</span>
+                  <span class="tl-label">RAMAH TAMAH</span>
+                </div>
+                <span class="tl-dot"></span>
+                <div class="tl-side tl-right tl-icon-wrap">
+                  <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M11 8l3 10a3 3 0 0 0 3 2m-3-2l-2 10m0 0h5" />
+                    <path d="M25 8l-3 10a3 3 0 0 1-3 2m3-2l2 10m0 0h-5" />
+                    <path d="M9 8h8M19 8h8" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Item 3: Right text, Left icon -->
+              <div class="timeline-row reveal reveal-up" style="--delay: 200ms;">
+                <div class="tl-side tl-left tl-icon-wrap">
+                  <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M11 10l3 8a4 4 0 0 0 4 2" />
+                    <path d="M25 10l-3 8a4 4 0 0 1-4 2" />
+                    <path d="M14 20v9m-3 0h6" />
+                    <path d="M22 20v9m-3 0h6" />
+                    <path d="M18 6v2M14 7l1 1.5M22 7l-1 1.5" />
+                  </svg>
+                </div>
+                <span class="tl-dot"></span>
+                <div class="tl-side tl-right tl-text">
+                  <span class="tl-time">16.30 WIB</span>
+                  <span class="tl-label">BERSULANG &amp; FOTO</span>
+                </div>
+              </div>
+
+              <!-- Item 4: Left text, Right icon -->
+              <div class="timeline-row reveal reveal-up" style="--delay: 260ms;">
+                <div class="tl-side tl-left tl-text align-right">
+                  <span class="tl-time">17.30 WIB</span>
+                  <span class="tl-label">MAKAN MALAM</span>
+                </div>
+                <span class="tl-dot"></span>
+                <div class="tl-side tl-right tl-icon-wrap">
+                  <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <circle cx="18" cy="18" r="7.5" />
+                    <circle cx="18" cy="18" r="4.5" />
+                    <path d="M6 10v16M8 10v5a2 2 0 0 1-4 0v-5" />
+                    <path d="M30 10c1.5 2 1.5 6 0 7v9" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Item 5: Right text, Left icon -->
+              <div class="timeline-row reveal reveal-up" style="--delay: 320ms;">
+                <div class="tl-side tl-left tl-icon-wrap">
+                  <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <circle cx="18" cy="18" r="6" />
+                    <path d="M18 6v3M18 27v3M6 18h3M27 18h3M9.5 9.5l2.2 2.2M24.3 24.3l2.2 2.2M26.5 9.5l-2.2 2.2M11.7 24.3l-2.2 2.2" />
+                  </svg>
+                </div>
+                <span class="tl-dot"></span>
+                <div class="tl-side tl-right tl-text">
+                  <span class="tl-time">20.00 WIB</span>
+                  <span class="tl-label">PESTA &amp; DANSA</span>
+                </div>
+              </div>
+
+              <!-- Item 6: Left text, Right icon -->
+              <div class="timeline-row reveal reveal-up" style="--delay: 380ms;">
+                <div class="tl-side tl-left tl-text align-right">
+                  <span class="tl-time">22.30 WIB</span>
+                  <span class="tl-label">ACARA SELESAI</span>
+                </div>
+                <span class="tl-dot"></span>
+                <div class="tl-side tl-right tl-icon-wrap">
+                  <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M9 17h14v5a7 7 0 0 1-14 0v-5z" />
+                    <path d="M23 18h2.5a2.5 2.5 0 0 1 0 5H23" />
+                    <path d="M7 28h18" />
+                    <path d="M13 13c0-1.5 1-2 1-3.5M17 13c0-1.5 1-2 1-3.5" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating dark bronze wax seal bottom-right -->
+          <img src="assets/bronze-wax-seal.png" alt="" class="decor-seal seal-itinerary-right reveal reveal-pop" style="--delay: 320ms;" />
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 7: LIVE COUNTDOWN ("HITUNG MUNDUR")
+           ===================================================== -->
+      <section class="section countdown-section" id="countdown">
+        <p class="countdown-title reveal reveal-down">HITUNG MUNDUR</p>
+        <div class="countdown-grid reveal reveal-scale" style="--delay: 120ms;">
+          <div class="cd-unit">
+            <span class="cd-num" id="cdDays">00</span>
+            <span class="cd-label">HARI</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cdHours">00</span>
+            <span class="cd-label">JAM</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cdMinutes">00</span>
+            <span class="cd-label">MENIT</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cdSeconds">00</span>
+            <span class="cd-label">DETIK</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 8: DRESS CODE ("FORMAL" + TASSLED WAX BADGE)
+           ===================================================== -->
+      <section class="section dresscode-section" id="dresscode">
+        <div class="dresscode-collage">
+          <div class="olive-card dresscode-card reveal reveal-up">
+            <h3 class="olive-title">FORMAL</h3>
+
+            <div class="dresscode-layout">
+              <div class="dc-col dc-left reveal reveal-left" style="--delay: 160ms;">
+                <p class="dc-script">Pria</p>
+                <ul class="dc-rules">
+                  <li>Kemeja lengan panjang</li>
+                  <li>Jas warna netral (opsional)</li>
+                  <li>Celana bahan formal</li>
+                </ul>
+              </div>
+
+              <div class="dc-center reveal reveal-scale" style="--delay: 120ms;">
+                <img src="assets/dress-code-couple.png" alt="Ilustrasi busana formal pria dan wanita" />
+              </div>
+
+              <div class="dc-col dc-right reveal reveal-right" style="--delay: 160ms;">
+                <p class="dc-script">Wanita</p>
+                <ul class="dc-rules">
+                  <li>Gaun midi atau panjang</li>
+                  <li>Warna bumi / netral</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Anthurium leaf bottom-left -->
+          <img src="assets/anthurium-leaf.png" alt="" class="decor-leaf leaf-dresscode reveal reveal-rotate" style="--delay: 240ms;" />
+
+          <!-- Scalloped olive badge with gold silk tassel -->
+          <div class="tassel-badge badge-dresscode reveal reveal-pop" style="--delay: 300ms;">
+            <div class="badge-disc">
+              <span>KODE<br />BUSANA</span>
+            </div>
+            <div class="gold-tassel" aria-hidden="true">
+              <span class="tassel-cord"></span>
+              <span class="tassel-knot"></span>
+              <span class="tassel-skirt"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 9: GIFT & DIGITAL ENVELOPE ("TRANSFER")
+           ===================================================== -->
+      <section class="section gift-section" id="gift">
+        <!-- Olive Gift Intro Card -->
+        <div class="olive-card gift-intro-card reveal reveal-up">
+          <div class="gift-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="currentColor">
+              <rect x="6" y="13" width="24" height="5" rx="1" />
+              <path d="M8 19h9v11H9a1 1 0 0 1-1-1V19zM19 19h9v10a1 1 0 0 1-1 1h-8V19z" />
+              <path d="M18 13c-1.8-4.5-6-5.2-6-2.2 0 1.8 2.6 2.2 6 2.2zm0 0c1.8-4.5 6-5.2 6-2.2 0 1.8-2.6 2.2-6 2.2z" />
+            </svg>
+          </div>
+          <p class="gift-text-lead">Ingin menjadi bagian dari kisah cinta kami?</p>
+          <p class="gift-text-body">
+            Bantu kami menulis bab selanjutnya dengan tanda kasih terbaik untuk perjalanan bulan madu kami!
+          </p>
+        </div>
+
+        <!-- Transfer Torn Paper Card + Tassel Badge + Wax Seal + Leaf -->
+        <div class="transfer-collage">
+          <!-- Scalloped olive badge with gold tassel on left -->
+          <div class="tassel-badge badge-gift reveal reveal-pop" style="--delay: 220ms;">
+            <div class="badge-disc">
+              <span>SARAN<br />HADIAH</span>
+            </div>
+            <div class="gold-tassel" aria-hidden="true">
+              <span class="tassel-cord"></span>
+              <span class="tassel-knot"></span>
+              <span class="tassel-skirt"></span>
+            </div>
+          </div>
+
+          <!-- Torn paper bank transfer card -->
+          <div class="torn-paper transfer-card reveal reveal-right" style="--delay: 140ms;">
+            <div class="torn-bg"></div>
+            <div class="torn-content">
+              <h3 class="transfer-title">TRANSFER</h3>
+              <p class="transfer-sub">REKENING BANK</p>
+              <div class="bank-info">
+                <p class="bank-name" data-bind="bankName">BANK CENTRAL ASIA (BCA)</p>
+                <p class="bank-number" id="bankNumber" data-bind="bankNumber">1234 5678 9012</p>
+                <p class="bank-holder" data-bind="bankHolder">A/N FERNANDA &amp; JOSUE</p>
+              </div>
+              <button type="button" class="outline-pill-btn copy-btn" id="copyBankBtn">
+                Salin No. Rekening
+              </button>
+            </div>
+          </div>
+
+          <!-- Gold wax seal resting on top edge -->
+          <img src="assets/gold-wax-seal.png" alt="" class="decor-seal seal-transfer-top reveal reveal-pop" style="--delay: 280ms;" />
+
+          <!-- Anthurium leaf bottom-right -->
+          <img src="assets/anthurium-leaf.png" alt="" class="decor-leaf leaf-transfer reveal reveal-rotate" style="--delay: 300ms;" />
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 10: RSVP ENVELOPE ("KONFIRMASI KEHADIRAN")
+           ===================================================== -->
+      <section class="section rsvp-section" id="rsvp">
+        <div class="rsvp-envelope-wrap reveal reveal-up">
+          <!-- Matching scalloped oil painting arch liner -->
+          <div class="rsvp-env-arch" aria-hidden="true">
+            <img src="assets/envelope-painting.jpg" alt="Lukisan pohon zaitun" />
+          </div>
+
+          <!-- Torn paper RSVP card sitting cleanly above envelope flaps -->
+          <div class="torn-paper rsvp-card">
+            <div class="torn-bg"></div>
+            <div class="torn-content">
+              <p class="rsvp-kicker">RSVP</p>
+              <h3 class="rsvp-heading">KONFIRMASI KEHADIRAN</h3>
+              <p class="rsvp-sub" data-bind="rsvpDeadline">
+                Mohon konfirmasi kehadiran Anda<br />sebelum tanggal 07 Oktober 2027
+              </p>
+
+              <!-- Shows guest's own confirmation summary after submit -->
+              <div class="rsvp-confirmed-pill" id="rsvpConfirmedPill" hidden>
+                <span id="rsvpConfirmedText">Konfirmasi Anda telah tercatat</span>
+              </div>
+
+              <button type="button" class="outline-pill-btn rsvp-open-btn" id="openRsvpBtn">
+                Konfirmasi di sini
+              </button>
+            </div>
+          </div>
+
+          <!-- Dark olive front envelope pocket positioned below card content -->
+          <div class="rsvp-env-flaps" aria-hidden="true">
+            <div class="hero-flap-left"></div>
+            <div class="hero-flap-right"></div>
+            <div class="hero-flap-bottom"></div>
+          </div>
+
+          <!-- Gold wax seal on the lower envelope crease -->
+          <img src="assets/gold-wax-seal.png" alt="Segel Emas" class="rsvp-env-seal seal-float" />
+        </div>
+
+        <!-- Attendance summary & wishes wall -->
+        <div class="wishes-panel" id="wishesPanel">
+          <div class="wishes-header">
+            <p class="wishes-heading">Ucapan &amp; Doa Tamu</p>
+            <div class="wishes-stats" id="wishesStats">
+              <span class="stat-pill"><strong id="statHadir">0</strong> Hadir</span>
+              <span class="stat-pill"><strong id="statTamu">0</strong> Tamu</span>
+              <span class="stat-pill"><strong id="statUcapan">0</strong> Ucapan</span>
+            </div>
+          </div>
+          <div class="wishes-list" id="wishesList"></div>
+          <p class="wishes-empty" id="wishesEmpty">
+            Jadilah yang pertama menuliskan doa &amp; ucapan terbaik untuk Fernanda &amp; Josue.
+          </p>
+        </div>
+
+        <footer class="invitation-footer reveal reveal-up" style="--delay: 200ms;">
+          <div class="story-ornament footer-ornament" aria-hidden="true">
+            <svg viewBox="0 0 220 24" fill="none" stroke="currentColor" stroke-width="1">
+              <path class="draw-path" d="M18 12 H88 M132 12 H202" />
+              <path class="draw-path" d="M110 5 C106 9, 106 15, 110 19 C114 15, 114 9, 110 5 Z" />
+            </svg>
+          </div>
+          <p class="footer-names" data-bind="coupleScript">Fernanda &amp; Josue</p>
+          <p class="footer-note">Terima kasih atas doa &amp; kehadiran Anda</p>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =========================================================
+       RSVP MODAL DIALOG
+       ========================================================= -->
+  <div class="modal-overlay" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsvpModalTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeRsvpBtn" aria-label="Tutup">&times;</button>
+      <p class="modal-kicker">RSVP</p>
+      <h3 class="modal-title" id="rsvpModalTitle">Konfirmasi Kehadiran</h3>
+      <p class="modal-subtitle">Kehadiran dan doa Anda sangat berarti bagi kami</p>
+
+      <form id="rsvpForm" class="rsvp-form" novalidate>
+        <label class="field">
+          <span>Nama Lengkap *</span>
+          <input type="text" id="rsvpName" required maxlength="60" placeholder="Contoh: Budi Santoso" autocomplete="name" />
+          <small class="field-error" id="rsvpNameError" hidden>Mohon isi nama lengkap Anda.</small>
+        </label>
+
+        <div class="field">
+          <span>Konfirmasi Kehadiran *</span>
+          <div class="attendance-toggle" role="radiogroup" aria-label="Pilih status kehadiran">
+            <button type="button" class="att-btn is-selected" data-status="Hadir" role="radio" aria-checked="true">
+              Ya, Hadir
+            </button>
+            <button type="button" class="att-btn" data-status="Tidak Hadir" role="radio" aria-checked="false">
+              Belum Bisa Hadir
+            </button>
+          </div>
+          <input type="hidden" id="rsvpStatus" value="Hadir" />
+        </div>
+
+        <label class="field" id="guestCountField">
+          <span>Jumlah Tamu</span>
+          <select id="rsvpCount">
+            <option value="1">1 Orang</option>
+            <option value="2">2 Orang</option>
+            <option value="3">3 Orang</option>
+            <option value="4">4 Orang</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Ucapan &amp; Doa</span>
+          <textarea id="rsvpMessage" rows="3" maxlength="300" placeholder="Tuliskan doa terbaik untuk kedua mempelai..."></textarea>
+        </label>
+
+        <button type="submit" class="submit-olive-btn" id="rsvpSubmitBtn">Kirim Konfirmasi</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
