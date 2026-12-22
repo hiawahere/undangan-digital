@@ -3,6 +3,7 @@
    ============================================================ */
 
 :root {
+  color-scheme: only light;
   --bg: #f7f4ee;
   --bg-alt: #efeae0;
   --surface: #fffdf9;

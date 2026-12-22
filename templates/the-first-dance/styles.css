@@ -3,6 +3,7 @@
    ============================================================ */
 
 :root {
+  color-scheme: only light;
   --chalk: #f4f4f2;
   --plaster-light: #e7e6e2;
   --plaster-mid: #d3d2ce;

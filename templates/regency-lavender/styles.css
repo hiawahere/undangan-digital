@@ -4,6 +4,7 @@
    ============================================================ */
 
 :root {
+  color-scheme: only light;
   --parchment: #ece4dd;
   --parchment-light: #f6f1ec;
   --lavender: #9786a8;

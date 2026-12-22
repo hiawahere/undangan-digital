@@ -3,6 +3,7 @@
    ============================================================ */
 
 :root {
+  color-scheme: only light;
   --cream: #f8f3e9;
   --cream-deep: #efe7d7;
   --olive: #878863;

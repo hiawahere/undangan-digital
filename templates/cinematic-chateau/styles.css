@@ -3,6 +3,7 @@
    ============================================================ */
 
 :root {
+  color-scheme: only light;
   --night-deep: #111113;
   --night-mid: #232326;
   --plaster-light: #e2e1dd;

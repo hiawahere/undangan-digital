@@ -4,6 +4,7 @@
    ============================================================ */
 
 :root {
+  color-scheme: only light;
   --bg: #faf8f4;
   --bg-soft: #f2ede4;
   --border: #d8d1c5;
