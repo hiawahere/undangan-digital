@@ -1114,6 +1114,19 @@ body.gate-opened .craft-el {
 }
 .reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); }
 
+/* Below-the-fold lazy rendering for instant initial load */
+.program-section,
+.location-section,
+.section-olive,
+.dress-section,
+.contact-section,
+.gallery-section,
+.heart-quote-section,
+.rsvp-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 480px;
+}
+
 @media (max-width: 440px) {
   .back-pill { left: 12px; }
   .music-btn { right: 12px; }
